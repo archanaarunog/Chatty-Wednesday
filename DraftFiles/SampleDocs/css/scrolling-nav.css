@@ -1,0 +1,544 @@
+@import url('https://fonts.googleapis.com/css?family=Oxygen:400,700|Roboto:400,700');
+@import url('https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
+/* 
+
+font-family: 'Oxygen', sans-serif;
+font-family: 'Roboto', sans-serif;
+
+*/
+html{    
+    background: url(https://geohub.esri.in/solutions/Burn%20Area%20Assessment%20Solutions/Images/burnareaassessmentbanner.jpg) no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    background-color: #aa6d10;
+}
+body {
+    width: 100%;
+    height: 100%;
+     background-color: rgba(0,0,0,.5); ;
+    /* opacity: 2.9; */
+    font-family: 'Roboto', sans-serif;
+}
+div#purpose4sub0 h4{
+	color : #b67718;
+}
+
+div#purpose4sub1 h4{
+	color : #b67718;
+}
+
+/*div#purpose4sub1 ol li{
+	color : #333333;
+	font-size: 14px;
+	font-family: 'Roboto', sans-serif;
+}*/
+
+div#purpose4sub2 h4,
+div#purpose2_sub h4,  
+div#purpose2sub h4, 
+div#purpose2sub0 h4, 
+div#purpose2sub1 h4, 
+div#purpose2sub1sub1 h4, 
+div#purpose2sub1sub2 h4{
+	color : #b67718;
+}
+
+div#purpose4sub3 h4{
+	color : #b67718;
+}
+
+div#purpose4sub4 h4, div#purpose4sub5 h4{
+	color : #b67718;
+}
+
+/*div#purpose4sub2 ol li{
+	color : #333333;
+	font-size: 14px;
+	font-family: 'Roboto', sans-serif;
+}*/
+
+.navbar-default {
+    background-color: #b67718  !important;
+    
+}
+.search_panel {
+    position: absolute;
+    z-index: 11;
+    right: 10px;
+    top: 30px;
+    background: #f7f7f7;
+    border: 1px solid #ccc;
+    padding: 2px;
+    border-radius: 4px;
+}
+.search_panel input {
+    border: none;
+    background: transparent;
+    background-color:#b67718 ;
+    margin: 0px;
+    padding: 4px 23px;
+    width: 290px;
+}
+.search_panel input:focus{ outline:none;}
+.search_panel>i {
+    position: absolute;
+    left: 7px;
+    top: 9px;
+    color: #cacaca !important;
+}
+.main_content {
+    float: left;
+}
+.navbar_nav {
+    float: left;
+    width: 21.97%;
+    position: fixed;
+    height: 100%;
+    left: 0px;    
+    bottom: 0px; z-index:99;
+    top: 55px; padding-bottom:24px;
+    background: rgba(59, 48, 18, 0.79);
+}
+.main_content {
+          float: left;
+    top: 55px;
+    margin-left: 22%;
+    background: rgb(255, 255, 255);
+    width: 78%;
+    position: fixed;
+    overflow: auto;
+    padding-bottom: 60px;
+    height: 100% !important;
+    bottom: 00px;
+    right: 0;
+}
+
+
+.print_doc span {
+    color: #9c9c9c;
+    padding: 0 3px;
+}
+.print_doc {
+    position: absolute;
+    right: 14px;
+    padding: 2px 4px 2px;    margin: 1px 0;
+    border: 1px solid #9c9c9c; background:#fff;
+    border-top: none;    width: 65px;
+    height: 25px;
+    border-radius: 0 0 5px 5px;cursor: pointer;
+}
+
+.print_doc p {
+       float: right;
+    color: #b5a8a8;
+    margin: 0px;
+    padding: 0px 4px;
+    font-size: 12px;
+}
+.logo_gov {
+       padding: 2px 11px 0;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(59, 48, 18, 0.79);
+}
+
+.print_doc span p {
+    font-family: arial;
+    float: right;
+       margin: 3px 3px;
+    font-size: 12px;
+}
+
+section>.row {
+    margin: 0px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+header {
+    height: 55px;
+    position: fixed;
+    left: 0;    z-index: 99;
+    right: 0; top:0px;
+    width: 100%;
+    background: rgba(59, 48, 18, 0.79);
+}
+.nav>li {
+    position: relative;
+    float: left;
+    width: 100%;
+}
+section#intro h3 {
+    margin: 0px;
+    color: #827f7f;
+}
+
+header h1 {
+       margin: -4px -12px;
+    padding: 9px 0;
+    font-weight: bold;
+    font-size: 2.2em;
+     color: #fff;   float: left;
+}
+
+
+.navbar_nav ul li a {
+    padding: 7px 7px 7px 39px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+    color: #dcdcdc;    position: relative;
+}
+
+.navbar_nav ul li a span {
+       position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+    color: #fff;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 3px;
+    border: 1px solid rgba(132, 130, 130, 0.45);
+}
+.navbar_nav ul li a span img {
+    float: left;
+    
+       max-width: 25px;
+    margin: 3px 3px;;
+}
+
+.menu_sub li a span {
+    left: 16px !important;
+}
+
+section ol li {
+    word-spacing: 2px;
+    font-size: 13.5px;
+    margin: 5px 0;
+    color: #555;
+}
+
+section ol li {
+    font-family: 'Roboto', sans-serif;
+}
+
+/* section ol li {
+    font-size: 12px;
+    margin: 2px 0;
+    font-family: 'Oxygen', sans-serif;
+    font-weight: bold;
+    color: #7b7b7b; */
+	/* color : #333333;
+	font-size: 14px;
+	font-family: 'Roboto', sans-serif; */
+/* } */
+section ol {
+	/* color : #333333; */
+    margin: 0px 0 9px;
+    padding: 10px 29px;
+   
+    border: 1px solid rgba(204, 204, 204, 0.41);
+}
+/*section ol li {
+   /*font-size: 12px;
+    margin: 2px 0;
+    color: #7b7b7b;
+	color : #333333;
+	font-size: 14px;
+}*/
+
+.navbar_nav ul li a:hover, .nav>li>a:focus{ color:#fff;    background: rgba(119, 119, 119, 0.69);}
+@media(min-width:767px) {
+    .navbar {
+        padding: 0px 0;
+        -webkit-transition: background .5s ease-in-out,padding .5s ease-in-out;
+        -moz-transition: background .5s ease-in-out,padding .5s ease-in-out;
+        transition: background .5s ease-in-out,padding .5s ease-in-out;
+    }
+
+    .top-nav-collapse {
+        padding: 0;
+    }
+}
+
+
+
+.intro-section {
+   
+    padding:5px 1px 0%;
+    text-align: left;
+      
+}
+
+.darkblue th {
+    background:#b67718;
+    color: #fff;
+}
+section b {
+           font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    border: 1px solid #b67718;
+    padding: 0px 6px;
+    border-radius: 3px;
+    background: #b67718;
+}
+section strong {
+    font-size: 18px;
+    font-weight: bold;
+    color: #b67718;
+    padding: 0px 3px;
+}
+
+.boldsteps {
+    font-size: 13.7px;
+    font-weight: 500;
+    color: #b67718;
+    padding: 0px 3px;
+}
+span img.mCS_img_loaded {
+    max-width: 30px;
+    border-radius: 5px;
+}
+
+.navbar-nav {
+    width: 100%;
+}
+
+.about-section {
+        
+    text-align: left;
+   background: rgba(255, 255, 255, 0.64);
+    border-bottom: 1px solid rgba(204, 204, 204, 0.32);
+}
+
+section#intro h1 {
+     font-weight: bold;
+    color: #b67718;
+    border-bottom: 1px solid #b67718;
+    display: inline-block;
+    padding: 0 0px 5px;
+}
+
+.about-section h2 {
+    font-weight: bold;
+    font-size: 1.3em;
+    color: #b67718;
+}
+.logo {
+        float: right;
+    margin: 5px 0 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+}
+.blogo {
+    height: 47px;
+    margin: 0px 20px;
+}
+
+
+
+.BurnAssImg {
+    height: 167px;
+}
+
+.services-section {
+    height: 100%;
+   
+    text-align: center;
+    background: #fff;
+}
+
+.contact-section {
+    height: 100%;
+   
+    text-align: center;
+    background: #eee;
+}
+section {
+    padding: 1px 8px;
+}
+
+.myaccordion {
+    color: #444;
+    cursor: pointer;
+    padding: 2px 2px 2px 0px;
+    border: none;
+    float: right;
+    text-align: left;
+    outline: none;
+    transition: 0.4s;
+    position: absolute;
+    right: 4px;
+    top: 6px;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 2px;
+}
+
+.myaccordion.active, .myaccordion:hover {
+ background: rgba(0, 0, 0, 0.48);
+}
+
+header h1 strong {
+    display: inline-block;
+}
+header h1 strong span {
+    color: #a5a3a3;
+}
+.myaccordion:after {
+    content: '\02795';
+    font-size: 13px;
+    color: #777;
+    float: right;
+    margin-left: 5px;
+}
+
+.myaccordion.active:after {
+    content: "\2796";
+}
+
+.menu_sub {
+    padding: 0 0px;
+    
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.6s ease-in-out;
+    opacity: 0;list-style-type: none;
+}
+
+.menu_sub.show {
+    opacity: 1;
+    max-height: 500px;  
+}
+
+
+.menu_sub li a {
+   padding: 6px 7px 7px 56px !important;
+    margin: 0px 0 0 0px !important;
+    float: left;
+    width: 100%;
+    position: relative;
+}
+
+img.logo_gov {
+    position: fixed;
+    right: 6px;
+    bottom: 12px;
+    background: #f7f7f7;
+    opacity: 0.3;    width: 100px;
+}
+div#content_scroll {
+    overflow: auto;
+    position: relative;
+    height: 94%;    margin-bottom: 0px;
+}
+.depart_ment {
+    color: #fff;bottom: 48px;
+    position: absolute;
+   padding: 2px 6px 11px;
+    text-align: left;
+    border-top: 1px solid rgba(204, 204, 204, 0.4);    background: #b67718;
+}
+.depart_ment strong {
+    font-size: 15px;
+    font-weight: 200;
+    margin: 0px;
+}
+.depart_ment p {
+        font-size: 12px;
+    color: #b3c395;
+    margin-bottom: 1px;
+    text-align: left;
+}
+.depart_ment strong p {
+        display: -webkit-inline-box;
+    color: #fff;
+    font-size: 11px;
+}
+span#flip_menu {
+  color: #fff;
+    font-size: 21px;
+    padding: 5px 7px 8px;
+    background: #b67718;
+    position: absolute;
+    right: -35px;
+    top: 0px;
+    z-index: 99999;
+    cursor: pointer; display:none;
+    border-left: none;
+    border-radius: 0px 2px 2px 0px;
+}
+
+
+@media only screen and (min-width:1025px)and (max-width:1920px) {.navbar_nav{ left:0px !important;}}
+
+@media only screen and (min-width:769px)and (max-width:1024px) {
+	
+.main_content { margin-left: 32%; width: 68%; }
+.navbar_nav { width: 31.97%;}
+.navbar_nav{ left:0px !important;}
+	
+}
+
+
+@media only screen and (min-width:580px)and (max-width:768px) {
+	
+.main_content { margin-left: 40%; width: 60%; }
+.navbar_nav { width: 39.97%;}
+.navbar_nav ul li a {
+    padding: 7px 7px 7px 48px;
+}
+.navbar_nav ul li a span {
+   
+    left: 16px;
+}
+.navbar_nav{ left:0px !important;}
+	
+}
+
+@media only screen and (min-width:280px)and (max-width:579px) {
+	
+.main_content { margin-left: 0%; width: 100%; }
+.navbar_nav {
+    width: 280px;
+    z-index: 9;
+    background: #b67718;
+}
+
+header h1 {
+     padding: 15px 5px;
+    font-size: 1.9em;
+    text-align: left;
+   
+}
+
+.navbar_nav ul li a {
+    padding: 7px 7px 7px 50px;
+}
+.navbar_nav ul li a span {
+   
+    left: 16px;
+}
+
+span#flip_menu {
+    display:block;
+   
+}
+
+header h1 strong span, header h1 img{ display:none;}
+	
+}
+
+ul.list_ch a span {
+    left: 45px !important;
+}
+ul.list_ch {
+    list-style-type: none;
+    margin: 0px 0 0 0px;
+    padding: 0px 0px;
+}
+ul.list_ch a {
+    padding-left: 81px !important;
+}

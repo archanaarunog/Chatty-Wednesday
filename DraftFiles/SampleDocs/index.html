@@ -1,0 +1,606 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Burn Area Assessment Solutions | Help</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css/scrolling-nav.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/jquery.mCustomScrollbar.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+    <header>
+        <div class="container-fluid">			
+            <h1 title="Burn Area Assessment"><img src="http://geohub.esri.in/Solutions/Common/Images/forestfirelogo.svg" class="blogo">
+				<strong>Burn Area Assessment Solutions</strong></h1>			
+            <div class="logo" title="help"><i class="fa fa-question-circle" aria-hidden="true"></i> Help</div>
+        </div>
+        <div class="print_doc">
+            <span title="Print" class="glyphicon glyphicon-print" aria-hidden="true">
+            </span><p>Print</p>
+        </div>
+    </header>
+
+	
+    <!-- Navigation -->
+    <div class="navbar_nav">
+        <span id="flip_menu" class="glyphicon glyphicon-th-list"></span>
+        <div class="mCustomScrollbar navbar" id="content_scroll">
+            <ul class="nav navbar-nav">
+                <li class="hidden"> <a class="page-scroll" href="#page-top"></a> </li>
+				<li>
+                    <a class="page-scroll" href="#purpose1"><span><i class="fa fa-check-square" aria-hidden="true"></i></span>Introduction</a>
+				</li>
+				<li>
+                    <a class="page-scroll" href="#purpose2"><span><i class="fa fa-check-square" aria-hidden="true"></i></span>Requirements </a>
+				</li>
+				<li>
+                    <a class="page-scroll" href="#purpose2_"><span><i class="fa fa-check-square" aria-hidden="true"></i></span>Solutions Configuration Guide</a>
+				<div class="myaccordion"></div>
+                    <ul class="menu_sub">
+						<li><a href="#purpose2sub0"><span class="glyphicon glyphicon-circle-arrow-right"><img> </span>Solution Deployment</a></li>						
+						<ul class="sub_menu_sub">
+							<li><a href="#purpose2sub1sub1"><span class="glyphicon glyphicon-plus-sign"><img> </span>Clone Python environment and install packages</a></li>
+							<li><a href="#purpose2sub1sub2"><span class="glyphicon glyphicon-plus-sign"><img> </span>Use DeploymentToolkit</a></li>							
+						</ul>
+						<li><a href="#purpose2_sub"><span class="glyphicon glyphicon-circle-arrow-right"><img> </span>Overwrite the Services</a></li>		
+						<li><a href="#purpose2sub"><span class="glyphicon glyphicon-circle-arrow-right"><img> </span>Import the BurnSeverityRasterFunction</a></li>		
+						<li><a href="#purpose2sub1"><span class="glyphicon glyphicon-circle-arrow-right"><img> </span>Configure Site Application</a></li>		
+                    </ul>
+				</li>
+				<li>
+                    <a class="page-scroll" href="#purpose3.0"><span><i class="fa fa-check-square" aria-hidden="true"></i></span>Solutions Suite </a>
+				</li>
+				<li>
+                    <a class="page-scroll" href="#purpose3"><span><i class="fa fa-check-square" aria-hidden="true"></i></span>Information Products </a>
+				</li>
+                <li>
+                    <a class="page-scroll" href="#purpose4"><span><i class="fa fa-check-square" aria-hidden="true"></i></span>Use Burn Area Assessment Solutions </a>
+                    <div class="myaccordion"></div>
+                    <ul class="menu_sub">
+						<li><a href="#purpose4sub3"><span class="glyphicon glyphicon-circle-arrow-right"><img> </span>Burn Area Visualization</a></li>
+						<ul class="menu_sub2">
+							<li><a href="#purpose4sub5"><span class="glyphicon glyphicon-plus-sign"><img> </span>Burn Area Visualization Dashboard</a></li>
+							<li><a href="#purpose4sub4"><span class="glyphicon glyphicon-plus-sign"><img> </span>Toolbox - BurnAreaVisualization</a></li>														
+						</ul>
+						<li><a href="#purpose4sub0"><span class="glyphicon glyphicon-circle-arrow-right"><img> </span>Burn Area Assessment</a></li>
+						<ul class="menu_sub2">
+                        <li><a href="#purpose4sub1"><span class="glyphicon glyphicon-plus-sign"><img> </span>Toolbox - BurnAreaAssessment</a></li>
+                        <li><a href="#purpose4sub2"><span class="glyphicon glyphicon-plus-sign"><img> </span>Task - BurnAreaAssessment</a></li>
+						</ul>
+							
+                    </ul>
+                </li>            
+            </ul>
+        </div>
+    </div>
+    <div class="main_content" id = "main_content">
+        <div style="color: #ccc !important; position: fixed !important;font-size: 9em;top: 249px !important; font-family: 'Roboto', sans-serif;left: 11% !important;width: 100%;opacity: 0.2 !important;text-align: center;">Burn Area Assessment Solutions</div>
+        <!-- Intro Section -->
+        <section id="intro" class="intro-section">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h1>User Manual</h1>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Purpose Section -->
+        <section id="purpose" class="about-section ">
+            <div class="row" id ="purpose1">
+                <div class="col-lg-12">
+                    <h2><span><i class="fa fa-check-square" aria-hidden="true"></i></span> Introduction</h2>
+                    <p>
+						The Burn Area Assessment solutions have been developed to effectively assess the damage caused by forest fires. 
+						It estimates the burn severity within the area of interest and it also provides the regions under the forest cover that have been impacted by the fire. 
+						This in turn helps design effective response and mitigation strategies as well as keep a track of the affected areas, further helping in monitoring reforestation and/or developmental activities.
+                    </p>
+					<p>
+						The GIS analyst can either use the Multispectral Landsat imagery provided by Esri’s Living Atlas or can use any other satellite imagery that is stored locally. 
+					</p>
+					<p>
+					<p>Burn Area Assessment Solutions:</p>
+					<ol border-style = 'solid'>
+						<li>Enable the GIS analyst to estimate the burn severity of the given area of interest</li>
+						<li>Help in assessing the spread and impact of the forest fire</li>
+						<li>Assist in estimating the damage caused to forest resources</li>
+						<li>Enable the analyst to utilize readily available Landsat satellite imagery</li>
+					</ol>
+					</p>
+					<p>The burn severity calculated as part of the burn area assessment is classified into 4 classes as follows</p>
+					<div class="table-responsive darkblue">
+                    <table class="table table-bordered" style="max-width:390px;">
+                    <thead>
+					<tr>
+						<th colspan="1" width="340px">Category</th>
+						<th colspan="1" width="300px">Burn Severity</th>
+					</tr>
+					</thead>
+					</tbody>
+					<tr>
+						<td>1 - Low Severity Burn &emsp;</td>
+						<td>0.1 to 0.27</td>
+					</tr>
+					<tr>
+						<td>2 - Medium Severity Burn &emsp;</td>
+						<td>0.27 to 0.44</td>
+					</tr>
+					<tr>
+						<td>3 - Moderate Severity Burn &emsp;</td>
+						<td>0.44 to 0.66 </td>
+					</tr>
+					<tr>
+						<td>4 - High Severity Burn &emsp;</td>
+						<td>> 0.66 </td>
+					</tr>
+					</tbody>
+					</table>
+					</div>					
+                </div>				
+            </div>
+
+			<div class="row" id ="purpose2">
+                <div class="col-lg-12">
+                    <h2><span><i class="fa fa-check-square" aria-hidden="true"></i></span> Requirements </h2>
+					<p>For Burn Area Assessment Solutions, the following products need to be installed in order to proceed with Configuration.</p>
+					<ol border-style = 'solid'>
+						<li>ArcGIS Pro (2.7 or above)</li>
+						<li>Spatial Analyst extension</li>
+						<li>Image Analyst extension</li>
+						<li>ArcGIS Online</li>
+					</ol>
+					<p>
+						<b>Note:</b>
+						In order to use the Burn Area Assessment Solutions, all the Solutions Configuration Guide Steps need to be completed.
+					</p>
+                </div>
+				<br>
+            </div>
+			
+
+			<div class="row" id ="purpose2_">
+				<div class="col-lg-12">
+					 <h2><span><i class="fa fa-check-square" aria-hidden="true"></i></span> Solutions Configuration Guide</h2>
+					 <p>In order to optimally use Burn Area Assessment Solutions, the following configuration steps need to be performed once, that is, the very first time the user gets started with using the Solutions.</p>
+			<br>
+
+			<div id ="purpose2sub0">
+				<h4><span class="glyphicon glyphicon-circle-arrow-right" ></span><strong>Solution Deployment</strong></h4>
+				<p>To deploy the Solutions, the following steps need to be followed:
+				</p>
+			</div>	
+
+			<div id ="purpose2sub1sub1">
+				<h4><span class="glyphicon glyphicon-plus-sign" ></span>  Clone Python environment and install packages </h4>
+				<p>Clone a Python Environment with the Python Command Prompt</p>
+				<ol>
+					<li>Run the Python Command Prompt as administrator.</li>
+					<img src="images/commandrunadministrator.PNG" style="width: 250px;">
+					<li>Search for all the available Python environments by entering the command : <u>conda env list</u>  <img src="images/condainviron1.png" style="width: 75px;"></li>
+					<li>Identify the name of the Python environment to clone. The environment to be cloned is <u>arcgispro-py3</u>  <img src="images/condainviron2.png" style="width: 75px;"></li>
+					<li>Clone the environment by entering the Command : <u>conda create --clone "environment to clone"  
+						--name "new enviroment name"</u></li>	
+					<img src="images/condainviron3.png" style="width: 300px;">
+					<li>Alternatively, to clone the environment to a specific directory path, entering the command : <u>conda create --clone “environment to clone”  
+						-p “path” ”new enviroment name”</u></li>
+					<img src="images/condainviron4.png" style="width: 600px;">
+					<li>When the Python environment has been cloned, type the command <u>activate arcgispro-py3_clone3</u> to activate the cloned environment </li>
+					<li>Type the command <u>proswap arcgispro-py3_clone3</u> to swap to the new environment</li>
+					<li>To install git package, type the command <u>conda install git</u></li>
+					<li>To install arcgishub package, type the commands <u>pip install -e git+https://github.com/esridc/hub-py.git#egg=arcgishub</u></li>
+					<li>To install seaborn package, type the command <u>pip install seaborn</u></li>
+				</ol>
+			</div>
+
+			<div id ="purpose2sub1sub2">
+				<h4><span class="glyphicon glyphicon-plus-sign" ></span>  Use DeploymentToolkit </h4>
+				<p>To deploy the Solutions, verify that ArcGIS pro has been installed.</p>
+				<ol>
+					<li>Open the ArcGIS Pro project (DeploymentProject.aprx)<img src="images/Aprx.PNG" style="width:25px"></li>
+					<li>In the Catalog Pane, go to the DeploymentTool.pyt toolbox and open the tool 'DeploymentToolkit'.</li>
+					<img src="images/Catalogpane.PNG" style="width: 300px;">
+					<li>Enter the Portal URL, provide user credentials, select Solution Group and Solution Name.</li>
+					<img src="images/solutiondeployment.PNG" style="width: 200px;">
+					<li>Click Run button <img src="images/run.PNG" style="width: 50px;"> to deploy the Solution.</li>
+					<li>Once the tool has been successfully executed, user should see 'Burn Area Assessment Solutions.zip' file inside the Deployment Folder.</li>
+					<li>Now, the portal will have all the solutions deployed with Folder Name 'Burn Area Assessment Solutions'.</li>
+				</ol>
+			</div>
+			<br>
+
+			<div id ="purpose2_sub">				
+				<h4><span class="glyphicon glyphicon-circle-arrow-right" ></span><strong>Overwrite the Services</strong></h4>
+				<p>To overwrite the services in the portal, the following steps needs to be followed:
+					<ol>
+						<li>Open the BurnAreaAssessmentSolutions ArcGIS Pro project <img src="images\project.png" style="width:40px;height:32px;"> (.aprx) that contains the BurnAreaVisualization Map in the ArcGIS Pro software.</li>
+						<li>Optionally, make changes to its layers.</li>
+						<li>On the Share tab, in the Share As group, click the Web Layer drop-down arrow and click Overwrite Web Layer.</li>
+						<img src="images\sharetabb.png" style="width: 250px; display: inline-block; margin: 10px;">
+						<li>On the Overwrite Web Layer dialog box, browse to the location of the BurnAreaVisualization web layer in your portal and select it. Click OK.</li>
+						<li>Read the Overwrite Web Layer message and click OK to continue.</li>
+						<li>Under the layer name, accept the default option to use the item description from the web layer or choose the option to use the item description from the map or layer.</li>
+						<li>Optionally modify the information in the Summary and Tags fields. If the fields are empty, you must fill them in.</li>
+						<li>Optionally, under Share with, change the settings:
+							<ul><li>Everyone — This option makes your content public. Anyone can access and see it.</li>
+								<li>My Organization — If you are signed in with an organizational account, you see this option. This option allows your content to be shared with all authenticated users in the organization.</li>
+								<li>Groups—You can share your content with groups to which you belong and their members.</li></ul>
+							Leave all options unchecked to set the sharing level to the owner of the item.
+						</li>
+						<li> Optionally, click the Configuration tab and change settings.</li>
+						<li> Under Finish Sharing, click Analyze <img src="images\publish.png" style="width:220px"> to check for problems.</li>
+						<li> When the layer is successfully published, click the Manage the web layer link at the bottom of the pane to access the web layer in your portal.</li>
+						<li> If necessary, sign in to your portal to open the item page for the web layer. Open the layer in Map Viewer or use the Data and Visualization tabs on the item page to confirm that the web layer has been overwritten.</li>
+					</ol>	
+					<p>
+						<b>Note:</b>
+						The BeatBoundary layer will also be displayed on the web map.																
+					</p>
+			</div> <br>
+
+			<div id ="purpose2sub">				
+				<h4><span class="glyphicon glyphicon-circle-arrow-right" ></span><strong>Import the BurnSeverityRasterFunction</strong></h4>
+				<p>In order to use the BurnSeverityRasterFunction while executing the Burn Area Assessment task, the following steps need to be followed:
+				<ol border-style = 'solid'>
+					<li>Open the <img src="images/project.png" style="width: 30px; height: 30px">‘BurnAreaAssessmentSolutions.aprx’ file in ArcGIS Pro.</li>
+					<li>Navigate to the 'Imagery' tab, and from the Analysis section, click on the 'Raster Functions' drop down to launch Raster Functions. </li>
+					<li>Click on the 'Custom' tab to open it. </li>							
+					<li>Hover over the 'Custom1' panel, and click on the 'Import Functions' icon that appears.</li>
+					<li>Browse to the 'RasterFunctionTemplates' folder. Upon opening it, double click on the 'BurnSeverityRasterFunction' folder. expand the ‘Tasks’ folder. Double click on the 'BurnSeverityRasterFunction.rft.xml' to add the function and proceed to feed the required parameters to carry out the task.</li>					
+				</ol>						
+				</p>
+			</div> <br>
+
+			<div id ="purpose2sub1">
+				<h4><span class="glyphicon glyphicon-circle-arrow-right" ></span> <strong>Configure Site Application</strong> </h4>
+				<p>How to Configure the site application:
+				<ol border-style = 'solid'>
+					<li>Open the Burn Area Assessment Solutions site application from your portal and click on 'Configure App'.</li>
+					<li>Add/Remove Layout items as desired. You also can change the theme and configure various elements as per your convenience. </li>
+					<li>Once all the changes have been made, click 'Save'. </li>							
+					<li>Click on 'Publish Draft' to review the changes. </li>					
+				</ol>					
+				</p>
+			</div>
+		</div>
+	</div>
+
+			<div class="row" id ="purpose3.0">
+				<div class="col-lg-12">
+					 <h2><span><i class="fa fa-check-square" aria-hidden="true"></i></span> Solutions Suite</h2>
+						<p>	The Burn Area Assessment Solutions consists of the following products:</p>
+						<div class="table-responsive darkblue">
+						<table class="table table-bordered">
+						<thead>
+						<tr>
+							<img src="images/baa.png" style="width: 250px;">
+							<!-- <th width='70px' style="text-align: center">Burn Area Visualization <img src="https://geohub.esri.in/portal/sharing/rest/content/items/95a9a5ae381a48dfb881077d2946dac3/info/thumbnail/thumbnail1629274418989.png?token=IdyBMIWamNbUmbjYU-eH30ffU6RExneZuG118fAk-YmKc-eRtQs4lqVj4ipC0dHXV0Cl_KkgBaG93GQTku-UBy1oMl9hGtb1pFmZ5s2SO3yIEpt25Zx6NQ2gxJzSjMboDFBoFcByljbGaMMZRshsPkAHIPhMB1iwHppOem3yc_SqHJNKWZjOcO6DdtVaWND7yzwqjzAycNMno1PXONZ_ULkCji848Ho5RG3XdO24lug." class='BurnAssImg'></th> -->
+							<img src="images/visdashboard.png" style="width: 250px;">
+						</tr>
+						</thead>
+						</table>
+						</div>
+					</div>
+				</div>
+
+            <div class="row" id ="purpose3">
+                <div class="col-lg-12">
+                    <h2><span><i class="fa fa-check-square" aria-hidden="true"></i></span> Information Products</h2>
+					<p>Burn Area Assessment Solutions consist of the following information products:</p>
+					<div class="table-responsive darkblue">
+                    <table class="table table-bordered">
+                    <thead>
+					<tr>
+						<th colspan="1">Item</th>
+						<th colspan="1">Description</th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+						<td>BurnAreaAssessment Toolbox &emsp;</td>
+						<td>The ‘BurnAreaAssessment’ tool can be used to perform burn area assessment using satellite imagery stored locally.</td>
+					</tr>
+					<tr>
+						<td>BurnAreaAssessment Task &emsp;</td>
+						<td>The ‘BurnAreaAssessment’ task can be used to perform burn area assessment using Multispectral Landsat Imagery provided by Esri's Living Atlas only.</td>
+					</tr>
+					<tr>
+						<td>BurnAreaVisualization Dashboard &emsp;</td>
+						<td>The ‘BurnAreaVisualization’ dashboard can be used to visualize the burn area assessment.</td>
+					</tr>
+					<tr>
+						<td>BurnAreaVisualization Toolbox &emsp;</td>
+						<td>The ‘BurnAreaVisualization’ tool can be used to visualize the burn area assessment.</td>
+					</tr>					
+					</tbody>
+					</table>
+					</div>
+                </div>
+            </div>
+
+
+            <div class="row" id ="purpose4">
+                <div class="col-lg-12">
+                    <h2><span><i class="fa fa-check-square" aria-hidden="true"></i></span> Use Burn Area Assessment Solutions</h2>
+					<p>Burn Area Assessment Solutions deliver a set of capabilities that help you estimate the burn severity within the given area of interest and
+					also provide the regions under the forest cover that have been impacted by the fire using either locally stored imagery or 
+					Multispectral Landsat Imagery provided by Esri's Living Atlas</p>
+					<p>In this section, you’ll learn how to use the solutions by assuming the role of a user and performing the workflows below.</p> <br>
+
+					<div id ="purpose4sub3">
+						<h4><span class="glyphicon glyphicon-circle-arrow-right" ></span><strong>Burn Area Visualization</strong></h4>
+						<p>The Burn Area Visualization Dashboard and Toolbox allow the analyst to visualize the burn severity output (i.e., the output of Burn Area Assessment tool/task) as a web map. The burn severity of the given area of interest is neatly categorized into indices indicating the category of burn inflicted upon the forest cover area. Given the user has valid access to the site, their credentials can be leveraged to deploy an interactive web map, whence they can visualize specific burnt areas as per their choice. Thus, site portal access is requisite for efficient viewing of the visualization output.</p>
+					</div>	
+
+					<div id="purpose4sub5">
+                        <h4><span class="glyphicon glyphicon-plus-sign"></span> Burn Area Visualization Dashboard</h4>
+                        <p>
+                            The dashboard allows the user to get an overview of the Burn Area Assessment output. The dashboard shows the distribution of forest fires based on different factors of burn severity indices, class, area covered and MODIS thermal data.
+                            To access the solution, click on the "Burn Area Visualization Dashboard" solution from the Burn Area Assessment Solutions homepage.
+                            <br><br>
+                            The graphical and statistical elements will be auto-updated to consider data only from the current map view.
+                        </p>
+                        <img src="images\BurnVis.jpg" style="width:100%; margin:10px 0 10px;border:2px solid black;">
+                    </div>
+
+					<div id ="purpose4sub4">
+						<h4><span class="glyphicon glyphicon-plus-sign" ></span> Toolbox - BurnAreaVisualization </h4>
+						<p>This toolbox consists of the ‘BurnAreaVisualization’ tool that is used to display the output of burn area assessment tool/task as a web map aiding visualization.
+						<ol border-style = 'solid'>
+							<li>Open the <img src="images/project.png" style="width: 30px; height: 30px">‘BurnAreaAssessmentSolutions.aprx’ file in ArcGIS Pro.</li>
+							<li>Open the Catalog pane, expand the ‘Toolboxes’ folder. Double click on the ‘BurnAreaVisualization.tbx’ toolbox to open it. Next, double click on the ‘BurnAreaVisualization’ script to open the tool. </li>
+							<li>Provide all the parameters </li>
+								<ul>
+									<li>Forest Fire Name </li>
+									<li>Prefire Date (dd-mm-yyyy format) </li>
+									<li>Postfire Date (dd-mm-yyyy format)</li>
+									<li>Burn Severity Feature Layer – the output layer procured upon running the Burn Area Assessment tool/task</li>									
+									<li>URL of Feature Service – provide the link of the existing burn severity feature service</li>
+								</ul>
+							<li>Click ‘Run’ to execute the tool</li>
+
+							<li>The tool appends data to the existing feature service (i.e., BurnSeverityOutput). This can now be visualized by accessing the BurnAreaVisualization web solution.
+							</li>
+							<!-- <li>To achieve this, you will have to login to your site application account. Click on the generated webmap link for visualization. The web map can be visualized and regions can be monitored based on their burn severity indices.</li> -->
+							<br>
+							<b>Note:</b> 
+							<ul>
+								<li>Check the contents pane for the list of layers present.</li>
+								<li>Ensure that you are logged into the same account that has the feature service and that you have publisher privileges as well.</li>
+								<li>The input layer's fields must match the feature service's fields.</li>
+							</ul>
+						</ol>								
+						</p>
+					</div> <br>
+
+					<div id ="purpose4sub0">
+						<h4><span class="glyphicon glyphicon-circle-arrow-right" ></span><strong>Burn Area Assessment</strong></h4>
+						<p>This section comprises both a tool and a task to carry out operations that perform Burn Assessment using local Satellite Imagery or Imagery from Esri's ArcGIS Online portal respectively.
+							The Burn Area Assessment Toolbox allows the analyst to estimate the burn severity of the given area of interest. It also provides the regions under the forest cover that have been impacted by the fire.
+							On the other hand, the Burn Area Assessment Task provides the regions under the forest cover that have been impacted by the fire using Multispectral Landsat Imagery provided by Esri’s Living Atlas only. 
+						</p>
+					</div>		
+
+					<div id ="purpose4sub1">
+						<h4><span class="glyphicon glyphicon-plus-sign" ></span> Toolbox – BurnAreaAssessment</h4>
+						<p>This toolbox consists of the ‘BurnAreaAssessment’ tool that is used to perform burn area assessment using satellite imagery stored locally.
+						<ol border-style = 'solid'>
+							<li>Open the <img src="images/project.png" style="width: 30px; height: 30px">‘BurnAreaAssessmentSolutions.aprx’ file in ArcGIS Pro.</li>
+							<li>Open the Catalog pane, expand the ‘Toolboxes’ folder. Double click on the ‘BurnAreaAssessment.tbx’ toolbox to open it. Next, double click on the ‘BurnAreaAssessment’ script to open the tool. </li>
+							<li>Provide all the inputs </li>
+								<ul>
+									<li>Prefire raster </li>
+									<li>Postfire raster</li>
+									<li>NIR band id (Example: For Landsat 8, the NIR band id is 5)</li>
+									<li>SWIR band id (Example: For Landsat 8, the SWIR band id is 7)</li>
+									<li>Output feature class</li>
+									<li>Forest cover layer (optional)</li>
+									<li>Field for Forest Cover Classes (to be filled if forest cover layer is provided)</li>
+									<li>Boundary layer (optional)</li>
+									<li>Field for Boundary Name (to be filled if boundary layer is provided)</li>
+								</ul>
+							<li>Click ‘Run’ to execute the tool</li>
+
+							<li>The tool outputs a polygon feature class based on the severity index. If the forest cover and boundary layers with corresponding fields are provided, then it outputs another polygon feature class consisting of the forest areas that were impacted by the fire (i.e., intersection of burn severity polygon layer and forest cover layer)</li>
+
+							<li>To change the symbology of the polygon layer(s), </li>
+							<ul>
+							<li>Right click on the layer in the Contents pane, and select Symbology</li>
+							<li>Under Primary Symbology, select ‘Unique Values’ </li>
+							<li>Click on the three horizontal lines on the top right corner of the Symbology pane, and choose the ‘Match layer symbology to a style’ option</li>
+							<li>This opens the ‘Match Layer Symbology To A Style’ geoprocessing tool</li>
+							<li>In the geoprocessing tool, set the following parameters</li>
+								<ul>
+									<li>Match Values – select the ‘BurnSeverity’ field from the drop down</li>
+									<li>Style – select the ‘BurnSeverityStyle’ style file from the drop down</li>
+								</ul>
+							<li>Click ‘Run’ to execute the tool. This results in change of symbology of the input layer.</li>
+							</ul>
+							<!-- <li>The burn severity polygon layer can be visualized on the web. To achieve this, you will have to publish the layer on your Enterprise/ArcGIS Online account. Right click on the layer from the contents pane, click on ‘Sharing’ and then select ‘Share As Web Layer’. Enter all the required details as desired in the ‘Share As Web Layer’ pane and click ‘Publish’ <img src="images/publish.png"  style="width: 240px; height:23px">.
+								The layer is now available on the web in your account and can be shared with others.</li> -->
+							<br>
+							<b>Note:</b> 
+							<ul>
+								<li>Image Analyst and Spatial Analyst extensions are required to run this tool</li>
+								<li>The input prefire and postfire raster should be a composite of all the bands present. This can be achieved using the ‘Composite Bands’ geoprocessing tool. </li>
+							</ul>
+						</ol>	
+							
+						</p>
+					</div>
+
+					<div id ="purpose4sub2">
+					<h4><span class="glyphicon glyphicon-plus-sign"></span> Task – BurnAreaAssessment</h4>
+					<p>This task is used to perform Burn Area Assessment using Multispectral Landsat Imagery provided by Esri's Living Atlas only.
+					<ol>
+						<li>Open the <img src="images/project.png" style="width: 30px; height: 30px">‘BurnAreaAssessmentSolutions.aprx’ file in ArcGIS Pro.</li>
+						<li>Open the Catalog pane, expand the ‘Tasks’ folder. Double click on the ‘BurnAreaAssessment.esriTasks’ task to open it. This adds the ‘BurnAreaAssessment’ task to the Tasks pane. Next, double click on the ‘BurnAreaAssessment’ task to start the guided workflow</li>
+						<li>Follow all the 7 steps of the guided workflow. Provide all the inputs. </li>
+							<ul>
+								<li><strong class='boldsteps'>Step 1:</strong> Sign-In Status </br> Sign-In to your ArcGIS Online account</li>
+								<li><strong class='boldsteps'>Step 2:</strong> Open Map with Landsat imagery </br> This step adds the ‘LandsatOnlineImageryMap’ map consisting of the ‘BeatBoundary’ map service and ‘Multispectral Landsat’ image service (with processing template set to ‘None’) from Living Atlas to the Contents pane and zooms into the ‘BeatBoundary’ extent</li>
+								<li><strong class='boldsteps'>Step 3:</strong> Search </br> This step allows you to search for the desired location</li>
+								<li><strong class='boldsteps'>Step 4:</strong> Open Explore Raster Items </br> This step allows you to browse and add prefire and postfire imagery from ‘Multispectral Landsat’ service to the Contents pane</li>
+								<li><strong class='boldsteps'>Step 5:</strong> Burn Severity Raster Function </br> This step creates a burn severity raster using the ‘BurnSeverityRasterFuction’’ custom raster function </li>
+									<ul>
+										<li>Open the ‘BurnSeverityRasterFuction’ from ‘BurnSeverity’ category by double clicking on it.</li>
+										<li>Provide the inputs</li>
+											<ul>
+												<li>Prefire Raster – input the prefire ratser
+												<li>Postfire Raster – input the postfire raster
+											</ul>
+										<li>Click ‘Create new layer’ to add a temporary raster layer of the output to the Contents pane</li>
+									</ul>
+								<li><strong class='boldsteps'>Step 6:</strong> Burn Severity Polygon Raster and Intersection with Forest Cover and/or Boundary Layer(s) </br> This step converts the burn severity raster from the preceding step to a polygon layer, and furthermore, outputs the intersection of the generated burn severity polygon raster and the forest or boundary layer(s) using the ‘BurnSeverityIntersection’ custom geoprocessing tool. </li>
+									<ul>
+										<li>Provide the inputs </li>
+											<ul>
+												<li>Input Raster – provide the burn severity raster generated as output in the previous step (you can also select the burn severity raster from the dropdown) </li>
+												<li>Output Path for Burn Severity Feature Class – enter the path to the burn severity feature class</li>
+												<li>Forest Cover Layer (Optional) – enter the path for forest cover feature class</li>
+												<li>Field for Forest Cover Classes – choose the field name to be used for intersection of forest fire feature class</li>
+												<li>Boundary Layer (Optional) – enter the path for boundary layer</li>
+												<li>Field for Boundary Name – choose the field name to be used for intersection of boundary feature class</li>
+											</ul>
+										<li>Click ‘Run’ to execute the tool</li>
+										<li>Upon completion of this step, if the optional forest or boundary layer(s) had been provided, and additional output feature class consisting of the forest areas that were impacted by the fire will be generated. Its default nomenclature will be the BurnSeverityOutput name provided by user with ‘_IntersectOutput’ attached.</li>
+									</ul>										
+								<li><strong class='boldsteps'>Step 7:</strong> Symbology </br> This step allows you to set symbology of the polygon layer generated in the previous step using ‘Match Layer Symbology To A Style’ geoprocessing tool</li>
+									<ul>
+										<li>Provide the inputs</li>
+											<ul>
+												<li>Input Layer – provide the polygon layer generated as output in the previous step (you can also select the polygon layer from the dropdown)</li>
+												<li>Match Values – select the ‘BurnSeverity’ field from the drop down</li>
+												<li>Style – select the ‘BurnSeverityStyle’ style file from the drop down</li>
+											</ul>
+										<li>Click ‘Run’ to execute the tool</li>
+										<li>Click ‘Finish’ to exit the guided workflow</li>
+									</ul>
+								<!-- <li><strong class='boldsteps'>Step 8:</strong> Forest Cover layer </br> This step allows you to create an intersection between the burn severity polygon layer and the forest cover layer (that is, it outputs another polygon feature class consisting of the forest areas that were impacted by the fire). This is an optional step, you can click ‘Skip’ to pass over and exit the guided workflow, as it is the last step </li>
+									<ul>
+										<li>Provide the inputs
+											<ul>
+												<li>Input Features – provide the polygon layer and forest cover layer
+												<li>Output Polygon Feature class – enter the path to the output polygon feature class
+												<li>Attributes To Join – select ‘All attributes’ from the drop down
+												<li>Output Type – select ‘Same as input’ from the drop down
+											</ul>
+										<li>Click ‘Run’ to execute the tool
+										<li>Click ‘Finish’ to exit the guided workflow
+									</ul> -->
+							</ul>
+							<!-- <li>The burn severity polygon layer can be visualized on the web. To achieve this, you will have to publish the layer on your Enterprise/ArcGIS Online account. Right click on the layer from the contents pane, click on ‘Sharing’ and then select ‘Share As Web Layer’. Enter all the required details as desired in the ‘Share As Web Layer’ pane and click ‘Publish’ <img src="images/publish.png"  style="width: 240px; height:23px">. The layer is now available on the web in your account and can be shared with others.</li> -->
+						<br>
+						<b>Note:</b> 
+						<ul>
+							<li>Check the contents pane for the list of layers present.</li>
+							<li>Ensure the BurnSeverityRaster function has been imported before executing the task for the first time.</li>
+						</ul>
+					</ol>
+					</p>
+					</div>
+					<br>
+					
+					<!-- <section id="intro" class="intro-section">
+						<div class="row">
+							<div class="col-lg-12">
+								<h1>Configuration Guide</h1>			
+							</div>
+						</div>
+					</section>
+
+					<div id ="purpose4sub4">
+						<h4><span class="glyphicon glyphicon-circle-arrow-right" ></span> Import the BurnSeverityRasterFunction </h4>
+						<p>In order to use the BurnSeverityRasterFunction while executing the Burn Area Assessment task, the following steps need to be followed:
+						<ol border-style = 'solid'>
+							<li>Open the ‘<img src="images/project.png" style="width: 30px; height: 30px">BurnAreaAssessment.aprx’ file in ArcGIS Pro.</li>
+							<li>Navigate to the 'Imagery' tab, and from the Analysis section, click on the 'Raster Functions' drop down to launch Raster Functions. </li>
+							<li>Click on the 'Custom' tab to open it. </li>							
+							<li>Hover over the 'Custom1' panel, and click on the 'Import Functions' icon that appears.</li>
+							<li>Browse to the 'RasterFunctionTemplates' folder. Upon opening it, double click on the 'BurnSeverityRasterFunction' folder. expand the ‘Tasks’ folder. Double click on the 'BurnSeverityRasterFunction.rft.xml' to add the function and proceed to feed the required parameters to carry out the task.</li>						
+						</ol>								
+						</p>
+					</div> -->	
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="js/jquery.js"></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+        var acc = document.getElementsByClassName("myaccordion");
+        var i;
+        for (i = 0; i < acc.length; i++) {
+            acc[i].onclick = function () {
+                this.classList.toggle("active");
+                this.nextElementSibling.classList.toggle("show");
+            }
+        }
+
+        (function ($) {
+            $(window).on("load", function () {
+
+                $("a[rel='load-content']").click(function (e) {
+                    e.preventDefault();
+                    var url = $(this).attr("href");
+                    $.get(url, function (data) {
+                        $("#content_scroll .mCSB_container").append(data); //load new content inside .mCSB_container
+                        //scroll-to appended content
+                        $("#content_scroll").mCustomScrollbar("scrollTo", "h2:last");
+                    });
+                });
+
+                $("#content_scroll").delegate("a[href='top']", "click", function (e) {
+                    e.preventDefault();
+                    $("#content_scroll").mCustomScrollbar("scrollTo", $(this).attr("href"));
+                });
+            });
+        })(jQuery);
+
+        var count = 0;
+        $('#flip_menu').on("click", function (e) {
+            if (count % 2 != 0) {
+                $('.navbar_nav').animate({
+                    left: '0px'
+                });
+                count++;
+            }
+            else {
+                $('.navbar_nav').animate({
+                    left: '-278px'
+                });
+
+                count++;
+            }
+        }
+          );
+
+        // $(".print_doc").on("click", function (e) {
+        //     window.print();
+        // });
+
+			$(".print_doc").on("click", function (e) {
+			var content = $("#main_content").html();
+			var a = window.open('', '_blank', 'height=2000, width=2000');
+			a.document.write('<html>');
+			a.document.write('<head>');
+			a.document.write('</head><body>');
+			a.document.write(content);
+			a.document.write('</body></html>');
+			a.document.close();
+			a.print();
+        });	 
+
+    </script>
+</body>
+</html>
