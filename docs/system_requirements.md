@@ -42,12 +42,27 @@ Chatty Wednesday is a private conversation web application inspired by the "Flea
 - The app is deployed and accessible online.
 - Documentation and folder structure are clear and professional.
 
+
 ## Tech Stack (v1)
 - **Frontend:** HTML5, CSS3 (custom, no frameworks for learning), basic JavaScript (for interactivity)
 - **Backend:** Node.js with Express
 - **Real-time:** Socket.io (for group chat)
 - **Deployment:** Heroku (preferred), Vercel, Render, or Netlify (depending on access)
 - **Version Control:** Git & GitHub
+
+## UI/UX Approach
+- All layouts, themes, and visual effects will be created using pure HTML and CSS (no UI frameworks or libraries).
+- CSS Flexbox and Grid will be used for responsive and impressive layouts.
+- The goal is to strengthen core web skills and demonstrate what can be achieved with just HTML and CSS.
+
+## Project Plan (Step-by-Step)
+1. Set up project structure and version control
+2. Build basic HTML/CSS layout for chat and group selection
+3. Add backend with Express to serve pages
+4. Integrate Socket.io for real-time chat
+5. Add group/session logic (create/join with password)
+6. Polish UI/UX and make responsive
+7. Test, document, and deploy
 
 ---
 
