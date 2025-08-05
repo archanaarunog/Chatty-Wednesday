@@ -1,133 +1,19 @@
-:root {
-    --green: rgb(149, 138, 212);
-    --white: #ffffff;
-    --black: #aba7ec;
-  }
-  * {
-    color: var(--fontColor);
-    font-family: fantasy;
-  }
-  body {
-    background-image: url("https://i.gifer.com/AODK.gif");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-color: #cccccc;
-  }
-  /* body {
-      background: var(--bg);
-  } */
-
-ul {
-    font-family: helvetica;
+/* Chatty Wednesday Main CSS */
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 0;
 }
-
-li {
-    list-style: circle;
-  }
-  
-  .list {
-    list-style: -moz-linear-gradient("pic1.png");
-    font-family: fantasy;
-  }
-  
-  /* #msg {
-    font-family: monospace;
-  } */
-  .light-theme {
-    --bg: var(--green);
-    --fontColor: var(--black);
-  }
-  .dark-theme {
-    --bg: var(--black);
-    --fontColor: var(--green);
-    font-family: fantasy;
-    font-style: italic;
-  }
-
-  /* centre */
-  .center {
+#app {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 2rem;
+}
+h1 {
+    color: #b13e53;
     text-align: center;
-    font-family: fantasy;
-    font-weight: bolder;
-  }
-
-
-  .collapsible {
-    background-color: rgba(0, 0, 0, 0.6);   
-    color: rgb(193, 162, 243);
-    cursor: pointer;
-    padding: 18px;
-    width: 100%;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-family: fantasy;
-    font-style: italic;
-    font-size: 28px;
-  }
-  
-  .active, .collapsible:hover {
-    background-color: rgba(0, 0, 0, 0.6);
-  }
-  
-  .collapsible:after {
-    content: '\002B';
-    color: rgb(193, 162, 243);
-    font-weight: bold;
-    font-size: 24;
-    float: right;
-    margin-left: 5px;
-  }
-  
-  .active:after {
-    content: "\2212";
-  }
-
-  .content {
-    padding: 0 18px;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-    background-color: rgba(0, 0, 0, 0.6);
-  }
-
-  .content_quote {
-    padding: 0 18px;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-    /*background-image: url("https://i.gifer.com/2IB.gif");*/
-    background-repeat: no-repeat;
-    background-position: 0%;
-    background-size: contain;
-    text-align: center;
-    background-color: rgba(0, 0, 0, 0.6);
-  }
-
-  .content_news {
-    padding: 0 18px;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-    /* url("https://i.gifer.com/NdR.gif" )  */
-    background-image: url(" https://i.gifer.com/IXNp.gif");
-    background-repeat: no-repeat ;
-    background-size: contain ;
-    background-position: 98%;
-    background-color: rgba(0, 0, 0, 0.6);
-  }
-  .content_about_us {
-    padding: 0 18px;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-    /* url("https://i.gifer.com/NdR.gif" )  */
-    background-image: url("https://media.giphy.com/media/328BFA5Y9YQYBHZGVs/giphy.gif");
-    background-repeat: no-repeat ;
-    background-size: 40 ;
-    background-position: 98%;
-    background-color: rgba(0, 0, 0, 0.6);
-  }
-
-  
- 
+}
