@@ -1,19 +1,70 @@
-/* Chatty Wednesday Main CSS */
 body {
-    font-family: Arial, sans-serif;
-    background: #f7f7f7;
+    background-color: whitesmoke;
+    font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 0;
 }
+
 #app {
-    max-width: 600px;
+    max-width: 400px;
     margin: 40px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0, 0, 0, 0.1);
+    padding: 24px;
+    text-align: center;
+}
+
+h1 {
+    color: palevioletred;
+    margin-bottom: 24px;
+}
+
+button#testBtn {
+    background-color: blueviolet;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button#testBtn:hover {
+    background-color: #512e5f;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button#join_group:hover {
+    background-color: #512e5f;
+}
+#group_login {
+    max-width: 400px;
+    margin: 20px auto;
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    padding: 2rem;
+    padding: 24px;
+    text-align: center;
 }
-h1 {
-    color: #b13e53;
+
+#group_name {
+    max-width: 400px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 24px;
     text-align: center;
 }

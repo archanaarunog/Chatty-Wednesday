@@ -1,16 +1,19 @@
-// Express server setup for Chatty Wednesday
 const express = require('express');
 const path = require('path');
 const app = express();
 
-// Serve static files from /code
 app.use(express.static(path.join(__dirname, '../code')));
 
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../code/index.html'));
+app.use(express.json());
+
+app.post('/api/group', (req, res) =>{
+    const {groupName, groupPassword} = req.body;
+    res.json({message: `Joined Group:  ${groupName}`});
+})
+const PORT = process.env.PORT || 3010;
+
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
 });
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+
