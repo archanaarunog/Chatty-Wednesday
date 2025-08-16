@@ -61,9 +61,30 @@ Chatty Wednesday is a private conversation web application inspired by the "Flea
 3. Add backend with Express to serve pages
 4. Integrate Socket.io for real-time chat
 5. Add group/session logic (create/join with password)
+5. Add group/session logic:
+   - Store groups and passwords in memory (or file/db)
+   - Validate password on join
+   - Prompt user for confirmation before creating new group
+   - Track group members and session persistence
+   - Handle errors (wrong password, duplicate group)
+   - Respond to frontend with status for UI updates
 6. Polish UI/UX and make responsive
 7. Test, document, and deploy
 
 ---
+
+## Acceptance Criteria Mapping
+
+- Users can create or join groups with confirmation and password validation
+- Groups and members are tracked in backend
+- Errors (wrong password, duplicate group) are handled and shown in UI
+- Group join status and next steps are displayed in UI
+- Real-time chat is available after joining
+- The site is visually engaging and responsive
+- The app is deployed and accessible online
+- Documentation and folder structure are clear and professional
+
+
+
 
 *This document will be updated as requirements evolve.*

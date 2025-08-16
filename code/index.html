@@ -11,10 +11,36 @@
         <h1>Welcome to Chatty Wednesday</h1>
     </div>
     <div id="group_login">
+        <input type="text" id="user_name" placeholder="Your name (optional)">
         <input type="text" id="group_name" placeholder="Group Name">
         <input type="password" id="group_password" placeholder="Password">
         <button id="join_group">Join Group</button>
     </div>
+
+    <!-- confirmation modal (hidden by default) -->
+    <div id="confirm_modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <p id="confirm_text"></p>
+        <div class="modal-actions">
+          <button id="confirm_yes">Yes</button>
+          <button id="confirm_no">No</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- chat area (hidden until joined) -->
+    <div id="chat" style="display:none">
+      <ul id="messages"></ul>
+      <div id="chat_input">
+        <input id="msg_input" placeholder="Type a message">
+        <button id="send_msg">Send</button>
+      </div>
+    </div>
+
+    <div id="message_box" style="display:none"></div>
+
+    <!-- socket.io client and app script -->
+    <script src="/socket.io/socket.io.js"></script>
     <script src="js/main.js"></script>
 </body>
 
