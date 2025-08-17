@@ -47,5 +47,21 @@ These are the high-priority items left to complete Phase 1. Pick one to implemen
 - [ ] Code cleanup (remove unused code, fix naming)
 - [ ] Accessibility and usability checks
 
+# UI Improvement & Theme Tasks (Fleabag-inspired)
+
+- [ ] Add consistent headers and section titles to all pages (Fleabag palette)
+- [ ] Implement moving/animated background (CSS gradient or particles)
+- [ ] Make chat/content areas fixed and readable over background
+- [ ] Add sidebar for user/group info
+- [ ] Upgrade login modal: avatar, Fleabag quote, styled buttons
+- [ ] Uniform modal/dialog design for confirmations and errors
+- [ ] Animated message bubbles and emoji picker in chat input
+- [ ] Fun hover/click effects for buttons and cards
+- [ ] Responsive/mobile-friendly layout
+- [ ] Accessibility: ARIA labels, keyboard navigation
+
+# Next Steps
+- We will tackle each UI improvement one by one, starting with headers and background, then login modal, chat layout, and interactivity.
+
 
 

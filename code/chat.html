@@ -5,14 +5,21 @@
     <link rel = "stylesheet" href = "css/main.css">
 </head>
 <body>
-  <h2 id="chat_title"></h2>
-  <div id="chat">
-    <ul id="messages"></ul>
-    <div id="chat_input">
-      <input id="msg_input" placeholder="Type a message">
-      <button id="send_msg">Send</button>
+  <div class="fleabag-header">
+    <h1>Chatty Wednesday</h1>
+    <h3 class="subtitle">A group chat</h3>
+  </div>
+  <div id="chat_section">
+    <h2 id="chat_title">Group Chat</h2>
+    <div id="chat">
+      <ul id="messages"></ul>
+      <div id="chat_input">
+        <input id="msg_input" placeholder="Type a message">
+        <button id="send_msg">Send</button>
+      </div>
     </div>
   </div>
   <script src="/socket.io/socket.io.js"></script>
-  <script src="js/chat.js"></script></body>
+  <script src="js/chat.js"></script>
+</body>
 </html>

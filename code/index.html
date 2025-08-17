@@ -7,14 +7,21 @@
 </head>
 
 <body>
-    <div id="app">
+    <div class="fleabag-header">
         <h1>Welcome to Chatty Wednesday</h1>
     </div>
-    <div id="group_login">
-        <input type="text" id="user_name" placeholder="Your name (optional)">
-        <input type="text" id="group_name" placeholder="Group Name">
-        <input type="password" id="group_password" placeholder="Password">
-        <button id="join_group">Join Group</button>
+    <div class="main-container">
+      <div id="app">
+      </div>
+      <div id="group_login">
+          <label for="user_name">Your Name</label>
+          <input type="text" id="user_name" name="user_name" placeholder="Enter your name">
+          <label for="group_name">Group Name</label>
+          <input type="text" id="group_name" name="group_name" placeholder="Enter group name">
+          <label for="group_password">Password</label>
+          <input type="password" id="group_password" name="group_password" placeholder="Enter password">
+          <button id="join_group">Join Group</button>
+      </div>
     </div>
 
     <!-- confirmation modal (hidden by default) -->

@@ -1,19 +1,15 @@
-const http = require('http')
-const express = require('express');
-const path = require('path');
-const socketio = require('socket.io');
+import http from 'http';
+import express from 'express';
+import path from 'path';
+import { Server as SocketIO } from 'socket.io';
+import * as db from './db.js';
+import { Filter } from 'bad-words';
+import { fileURLToPath } from 'url';
+const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const app = express();
-const server = http.createServer(app)
-const io = socketio(server);
+const server = http.createServer(app);
+const io = new SocketIO(server);
 const groups = {};
-// groups = { sample data
-//     "groupName": {
-//         password: "groupPassword",
-//         members: []
-//     }
-// }
-const db = require('./db');
-const Filter = require('bad-words');
 const profanityFilter = new Filter();
 app.use(express.static(path.join(__dirname, '../code')));
 app.use(express.json());
