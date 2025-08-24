@@ -9,10 +9,12 @@ A website for private group conversations, built with pure HTML, CSS, JavaScript
    npm install
    ```
 2. Start the server:
-   ```
+   ```bash
    node server/app.js
    ```
-3. Open your browser at [http://localhost:5000](http://localhost:5000)
+3. Open your browser:
+   - Locally: http://localhost:6810 (project default)
+   - Deployed (v1.0.0): https://chatty-wednesday.onrender.com/
 
 ## Folder Structure
 
@@ -24,6 +26,8 @@ A website for private group conversations, built with pure HTML, CSS, JavaScript
 See `docs/system_requirements.md` for full details.
 
 ## Run the project locally
+
+> Live demo (v1.0.0): https://chatty-wednesday.onrender.com/
 
 Follow these steps to clone the repository, install dependencies, run the server locally (uses port 6810 by default), and push changes back to GitHub.
 
@@ -54,6 +58,8 @@ PORT=6810 npm start
 # Then open http://localhost:6810 in your browser
 ```
 
+Live demo (v1.0.0): https://chatty-wednesday.onrender.com/
+
 4. Make changes, commit and push
 
 ```bash
@@ -72,9 +78,33 @@ git push origin my-feature-branch
 
 - Open a Pull Request on GitHub from your branch into `v1.0.0` (or `main` depending on your workflow).
 
-Notes
-- The server serves static files from the `code/` folder and binds to `process.env.PORT` when deployed on a host like Fly.io. Locally the default is 6810.
-- If you host frontend and backend separately, update client Socket.IO call (`io()`) to point to your backend URL and update CORS on the server as needed.
+## Features (summary)
+- Real-time group chat using Socket.IO (WebSocket fallback supported).
+- Message feed rendered as post-style cards with timestamps and author metadata.
+- Input validation and profanity filtering (`bad-words` package).
+- Simple group creation/join API with in-memory group membership tracking.
+- Local persistence of messages via the lightweight `better-sqlite3` adapter (data stored in `data/chat.db`) for demo persistence.
+- Frontend served from `code/` directory (HTML/CSS/JS) and served by the same Node server for same-origin Socket.IO.
+- Configurable via environment variables (e.g., `PORT`, any secrets set via host provider).
+
+## Backend & data (how it works)
+- Server: Node.js + Express provides REST endpoints and serves static files.
+- Realtime: Socket.IO attached to the same HTTP server handles room joins (`socket.join(groupName)`) and broadcasting messages (`socket.to(groupName).emit(...)`). The client connects with `io()` (same origin) so no hardcoded host is required.
+- Persistence: Messages are saved using `better-sqlite3` through utility functions in `server/db.js` (reads/writes to `data/chat.db`). This keeps the demo lightweight and file-based. Note: filesystem on many hosts (Render, Fly) is ephemeral — for durable storage use a managed database (Supabase, Neon, Postgres on Render/Railway).
+- Security & config: Server reads `process.env.PORT` for binding. Socket.IO CORS is enabled in code for flexible hosting during demos; in production you should restrict origins.
+
+## Where to put docs
+- Short summary and quickstart belong in `README.md` (this file) so new contributors can get started fast.
+- Longer deployment, architecture notes, migration steps, and history are better in `docs/` (already present). See `docs/deploy_render.md` and `docs/system_requirements.md` for deployment and system notes.
+
+## Project history / evolution (brief)
+- v0.1 — Original static demo: a purely frontend HTML/JS chat UI (no backend), messages were transient and stored in page memory.
+- v0.2 — Added a Node/Express backend and Socket.IO for real-time messaging; messages flowed via WebSockets but were still ephemeral (in-memory).
+- v0.3 — Introduced server-side persistence via SQLite (`better-sqlite3`) to store recent messages on disk and support chat history on join.
+- v0.4 — UI improvements: post-card feed, timestamps, accessibility/contrast fixes, and input UX (Enter to send, button id resilience).
+- v1.0.0 — Packaging, docs, and deployment readiness (Render/Fly guidance), graceful shutdown handlers and environment-safe defaults.
+
+For a more detailed changelog and notes, see `docs/` (additions and deployment guides).
 
 
 
