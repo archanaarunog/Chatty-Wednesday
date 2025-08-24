@@ -12,7 +12,7 @@ A website for private group conversations, built with pure HTML, CSS, JavaScript
    ```
    node server/app.js
    ```
-3. Open your browser at [http://localhost:5000](http://localhost:5000)
+3. Open your browser at [http://localhost:6810](http://localhost:6810)
 
 ## Folder Structure
 
