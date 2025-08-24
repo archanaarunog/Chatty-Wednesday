@@ -65,3 +65,7 @@ These are the high-priority items left to complete Phase 1. Pick one to implemen
 
 
 
+1. delete messages 
+2. delete groups 
+3. remove person
+4. timestamp with date
