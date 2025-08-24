@@ -247,3 +247,77 @@ button#join_group:hover {
 #chat_input button { margin-left:8px; padding:12px 20px; border-radius:12px; background: linear-gradient(90deg, #a259a2 0%, #6d3b6d 100%); color:white; border:none; font-weight:700; cursor:pointer; box-shadow: 0 6px 18px rgba(101,36,88,0.36); }
 #chat_input button:hover { transform: translateY(-1px); }
 
+/* Improve readability for posts inside the chat feed (scoped to chat) */
+#chat_section .post-card {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, Georgia, serif;
+  /* reverted: subtle translucent white like before so card feels lighter over animated bg */
+  background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));
+  color: #f7f7f7; /* light text for visibility over the dark animated background */
+  border: 1px solid rgba(255,255,255,0.04);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Ensure header/time/body text are clearly readable */
+#chat_section .post-card .post-header .author {
+  color: #ffffff;
+  text-shadow: none;
+}
+#chat_section .post-card .post-header .time {
+  color: rgba(255,255,255,0.75);
+}
+#chat_section .post-card .post-body {
+  color: #f6f6f6;
+}
+
+/* Variant backgrounds — keep subtle tints but much lower opacity so text remains readable */
+.feed-messages .post-card:nth-child(4n+1) { background: linear-gradient(135deg, rgba(255, 246, 200, 0.08), rgba(255, 240, 200, 0.06)); }
+.feed-messages .post-card:nth-child(4n+2) { background: linear-gradient(135deg, rgba(230,220,255,0.08), rgba(215, 200, 255, 0.06)); }
+.feed-messages .post-card:nth-child(4n+3) { background: linear-gradient(135deg, rgba(220, 255, 245, 0.08), rgba(200, 245, 235, 0.06)); }
+.feed-messages .post-card:nth-child(4n+4) { background: linear-gradient(135deg, rgba(255, 230, 240, 0.08), rgba(255, 215, 230, 0.06)); }
+
+/* Alternate pastel text colors and more transparent pastel backgrounds (overrides) */
+#chat_section .post-card {
+  /* slightly more transparent base so animated bg shows through less strongly */
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  color: #ffffff; /* fallback color */
+}
+
+/* Alternating text colors: odd -> pastel yellow, even -> pastel purple (made more specific so they override earlier ID rules) */
+#chat_section .feed-messages .post-card:nth-child(odd) .post-header .author,
+#chat_section .feed-messages .post-card:nth-child(odd) .post-body {
+  color: #F3E6A9; /* pastel yellow */
+  text-shadow: 0 1px 0 rgba(0,0,0,0.28);
+}
+#chat_section .feed-messages .post-card:nth-child(even) .post-header .author,
+#chat_section .feed-messages .post-card:nth-child(even) .post-body {
+  color: #CFA3D9; /* lightened violet derived from #a259a2 */
+  text-shadow: 0 1px 0 rgba(0,0,0,0.28);
+}
+
+/* Apply alternating pastel colors to timestamps as well (scoped and specific) */
+#chat_section .feed-messages .post-card:nth-child(odd) .post-header .time {
+  color: rgba(243,230,169,0.95); /* pastel yellow timestamp */
+}
+#chat_section .feed-messages .post-card:nth-child(even) .post-header .time {
+  color: rgba(207,163,217,0.95); /* pastel violet timestamp aligned with button */
+}
+
+/* Keep timestamps readable and consistent (scoped to #chat_section) */
+#chat_section .feed-messages .post-card .post-header .time {
+  color: rgba(255,255,255,0.80);
+}
+
+/* More transparent pastel variant backgrounds (subtle tints) */
+.feed-messages .post-card:nth-child(4n+1) { background: linear-gradient(135deg, rgba(255,246,200,0.05), rgba(255,240,200,0.04)); }
+.feed-messages .post-card:nth-child(4n+2) { background: linear-gradient(135deg, rgba(230,220,255,0.05), rgba(215,200,255,0.04)); }
+.feed-messages .post-card:nth-child(4n+3) { background: linear-gradient(135deg, rgba(220,255,245,0.05), rgba(200,255,235,0.04)); }
+.feed-messages .post-card:nth-child(4n+4) { background: linear-gradient(135deg, rgba(255,230,240,0.05), rgba(255,215,230,0.04)); }
+
+/* Local posts remain slightly tinted but more transparent for consistency */
+#chat_section .post-card.local { background: linear-gradient(135deg, rgba(216,244,235,0.06), rgba(200,235,220,0.04)); }
+
+/* Ensure input placeholder and input text remain clear */
+#chat_input input { color: #f6f6f6; }
+#chat_input input::placeholder { color: rgba(246,246,246,0.55); }
+
