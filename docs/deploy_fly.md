@@ -151,6 +151,14 @@ If you want a fast demo link with minimal setup (no CLI), Replit is easier:
 
 ---
 
+# Fly.io deployment (DEPRECATED)
+
+You decided to use Render for deployment instead of Fly.io. This file is kept for history only — do not follow the Fly instructions below.
+
+See `docs/deploy_render.md` for the Render deployment guide and exact commands.
+
+---
+
 ## 10. Next steps I can do for you
 - Add/modify `server/app.js` to include the static serving and PORT changes.
 - Add `start` script to package.json and create a simple `Procfile` if you later want Heroku-style deployment.
