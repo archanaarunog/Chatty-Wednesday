@@ -8,7 +8,10 @@ import { fileURLToPath } from 'url';
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const app = express();
 const server = http.createServer(app);
-const io = new SocketIO(server);
+// Enable CORS for Socket.IO so frontend hosted elsewhere can connect
+const io = new SocketIO(server, {
+  cors: { origin: '*', methods: ['GET', 'POST'] }
+});
 const groups = {};
 const profanityFilter = new Filter();
 app.use(express.static(path.join(__dirname, '../code')));
@@ -97,9 +100,36 @@ app.post('/api/group', (req, res) => {
     }
 
 })
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+// Use non-privileged default port for local runs; production will use process.env.PORT
+const PORT = process.env.PORT || 6810;
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on port:${PORT}`);
+});
+
+// Graceful shutdown handlers
+const shutdown = (signal) => {
+  console.log(`Received ${signal}. Shutting down...`);
+  try {
+    io.close(() => console.log('Socket.IO closed'));
+  } catch (e) {
+    console.warn('Error closing Socket.IO', e);
+  }
+  server.close(() => {
+    console.log('HTTP server closed');
+    process.exit(0);
+  });
+  // Force exit if shutdown hangs
+  setTimeout(() => {
+    console.error('Forcing shutdown');
+    process.exit(1);
+  }, 10000);
+};
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception:', err);
+  shutdown('uncaughtException');
 });
 
 
