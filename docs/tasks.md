@@ -1,3 +1,41 @@
+# v1.2.0 - Planned Tasks (pointwise)
+
+These tasks are scoped for the `v1.2.0` development branch (built on top of `v1.0.0`). Work in small, verifiable increments and open a PR for each completed item.
+## v1.2.0 - Planned Tasks (pointwise)
+
+These tasks are scoped for the `v1.2.0` development branch (built on top of `v1.0.0`). Work in small, verifiable increments and open a PR for each completed item.
+
+UI & Quick-Join
+- [ ] Add an `Info` / `Help` button on the login page (label: `Info` / `About` / `Help`) that opens a small panel.
+- [ ] Panel content: short site introduction, quick instructions, and a pre-filled quick-join form for `Chatty Wednesday` (password: `fleabag`).
+- [ ] Implement the quick-join flow: clicking a `Join` inside the panel joins the default group and redirects to chat.
+
+Content & Moderation
+- [ ] Add client-side profanity filter (basic word list) that warns users before posting.
+- [ ] Add server-side validation & sanitization for messages and join input.
+- [ ] Add a short usage notice in the Info panel: no foul language, no personal data; explain enforcement and reporting.
+
+Security & Privacy
+- [ ] Rate-limit message posting per user per minute to reduce abuse.
+- [ ] Store only hashed or minimal metadata for moderation (do not log personal messages in plain text; keep history short).
+- [ ] Add server-side censorship option (replace banned words) and admin flagging endpoint.
+
+UX & Accessibility
+- [ ] Render messages as cards with author and timestamp (date + time).
+- [ ] Keyboard shortcuts: Enter to send, Esc to close Info panel, focus management on open.
+- [ ] Add ARIA labels for the Info panel and join controls; mobile responsive layout tweaks.
+
+Admin & Maintenance (small tools)
+- [ ] Add simple admin controls (delete messages, delete groups, remove user) behind a secure route.
+- [ ] Add a daily auto-pruner for very old messages (configurable retention days).
+
+Docs & Tests
+- [ ] Document Quick-Join feature and Info panel text in `docs/` (policy & privacy notes).
+- [ ] Add unit/integration tests for server-side input validation and rate-limiting.
+
+Implementation notes
+- Implement features incrementally; prefer server-side controls for security-critical behavior. Discuss moderation and privacy policy before full rollout.
+
 # Project Tasks (condensed)
 
 ## Current project snapshot
@@ -69,3 +107,5 @@ These are the high-priority items left to complete Phase 1. Pick one to implemen
 2. delete groups 
 3. remove person
 4. timestamp with date
+
+
