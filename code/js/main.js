@@ -1,5 +1,51 @@
 const socket = io();
 
+// Info panel wiring: open/close, prefill, join (UI-only)
+const infoBtn = document.getElementById('info_button');
+const infoPanel = document.getElementById('info_panel');
+const infoClose = document.getElementById('info_close');
+const infoJoin = document.getElementById('info_join');
+
+function openInfoPanel(){
+  if (!infoPanel || !infoBtn) return;
+  infoPanel.style.display = 'flex';
+  infoPanel.setAttribute('aria-hidden','false');
+  infoBtn.setAttribute('aria-expanded','true');
+  // focus first actionable element
+  const first = infoPanel.querySelector('#info_join') || infoPanel.querySelector('button');
+  if (first) first.focus();
+}
+function closeInfoPanel(){
+  if (!infoPanel || !infoBtn) return;
+  infoPanel.style.display = 'none';
+  infoPanel.setAttribute('aria-hidden','true');
+  infoBtn.setAttribute('aria-expanded','false');
+  infoBtn.focus();
+}
+if (infoBtn) infoBtn.addEventListener('click', openInfoPanel);
+if (infoClose) infoClose.addEventListener('click', closeInfoPanel);
+// join from panel: prefill main form and trigger existing join handler
+if (infoJoin) infoJoin.addEventListener('click', () => {
+  const demoGroup = document.getElementById('info_demo_group')?.textContent || 'Chatty Wednesday';
+  const demoPass = document.getElementById('info_demo_password')?.textContent || '';
+  const groupInput = document.getElementById('group_name');
+  const passInput = document.getElementById('group_password');
+  if (groupInput) groupInput.value = demoGroup;
+  if (passInput) passInput.value = demoPass;
+  // small visual feedback
+  const status = document.getElementById('info_status');
+  if (status) { status.textContent = 'Prefilled values. Joining...'; }
+  // trigger existing join button click (which carries the existing join flow)
+  const joinBtn = document.getElementById('join_group');
+  if (joinBtn) joinBtn.click();
+});
+// keyboard: Esc to close when panel open
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && infoPanel && infoPanel.getAttribute('aria-hidden') === 'false'){
+    closeInfoPanel();
+  }
+});
+
 // Join / create group flow
 document.getElementById('join_group').addEventListener('click', function () {
     const groupName = document.getElementById('group_name').value.trim();

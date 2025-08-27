@@ -20,7 +20,34 @@
           <input type="text" id="group_name" name="group_name" placeholder="Enter group name">
           <label for="group_password">Password</label>
           <input type="password" id="group_password" name="group_password" placeholder="Enter password">
-          <button id="join_group">Join Group</button>
+              <div class="button-row">
+                <button id="join_group">Join Group</button>
+                <button id="info_button" aria-haspopup="dialog" aria-controls="info_panel" aria-expanded="false" aria-label="Open Info panel">Info</button>
+              </div>
+      </div>
+    </div>
+
+    <!-- Info panel (hidden by default) -->
+    <div id="info_panel" class="info-panel" role="dialog" aria-modal="true" aria-labelledby="info_title" aria-describedby="info_desc" aria-hidden="true" style="display:none">
+      <div class="info-panel-content" role="document">
+        <h2 id="info_title">Info</h2>
+        <div id="info_desc">
+          <p>Welcome to Chatty Wednesday — a light demo chat for friends to hang out and test features.</p>
+          <ol>
+            <li>Choose a display name on the main form.</li>
+            <li>Enter the host's <strong>group name</strong> and <strong>password</strong> (if any).</li>
+            <li>Click <strong>Join</strong> to open the chat.</li>
+          </ol>
+          <p><strong>Demo quick-join (example)</strong></p>
+          <p>Example group: <span id="info_demo_group">Chatty Wednesday</span></p>
+          <p>Example password: <span id="info_demo_password">fleabag</span></p>
+          <p>This is a casual demo — please be respectful. Do not post foul language, hate speech, personal data, or illegal content.</p>
+        </div>
+        <div class="info-actions">
+          <button id="info_join" aria-label="Join demo group">Join</button>
+          <button id="info_close" aria-label="Close Info panel">Close</button>
+        </div>
+        <div id="info_status" aria-live="polite" style="margin-top:8px;"></div>
       </div>
     </div>
 
