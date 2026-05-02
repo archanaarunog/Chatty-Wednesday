@@ -1,25 +1,181 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title> Chatty Wednesday</title>
+    <title>LifeQuest - Goals & Accountability</title>
     <link rel = "stylesheet" href = "css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="fleabag-header">
-    <h1>Chatty Wednesday</h1>
-    <h3 class="subtitle">A group chat</h3>
-  </div>
-  <div id="chat_section">
-    <h2 id="chat_title">Group Chat</h2>
-    <div id="chat">
-      <div id="messages" class="feed-messages"></div>
-      <div id="chat_input">
-        <input type="text" id="msg_input" placeholder="Type a message" />
-        <button id="post_btn">Post</button>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">LifeQuest</h1>
+        <p class="app-subtitle">Transform Your Life Through Goals & Accountability</p>
+        <div class="theme-switcher">
+          <button class="theme-btn active" data-theme="minimalist">Minimalist</button>
+          <button class="theme-btn" data-theme="aesthetic">Aesthetic</button>
+          <button class="theme-btn" data-theme="luxury">Luxury</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-section="goals">
+            <span class="nav-icon">🎯</span>
+            Goals
+          </button>
+          <button class="nav-btn" data-section="quotes">
+            <span class="nav-icon">💭</span>
+            Wisdom
+          </button>
+          <button class="nav-btn" data-section="progress">
+            <span class="nav-icon">📊</span>
+            Progress
+          </button>
+          <button class="nav-btn" data-section="accountability">
+            <span class="nav-icon">🤝</span>
+            Accountability
+          </button>
+        </nav>
+
+        <!-- Daily Quote -->
+        <div class="daily-quote">
+          <h3>Daily Wisdom</h3>
+          <blockquote class="quote-text" id="daily-quote">
+            "The only way to make sense out of change is to plunge into it, move with it, and join the dance."
+          </blockquote>
+          <cite class="quote-author" id="quote-author">- Alan Watts</cite>
+          <button class="new-quote-btn" id="new-quote-btn">New Quote</button>
+        </div>
+      </aside>
+
+      <!-- Main Panel -->
+      <section class="main-panel">
+        <!-- Goals Section -->
+        <div id="goals-section" class="content-section active">
+          <div class="section-header">
+            <h2>Your Goals</h2>
+            <button class="primary-btn" id="add-goal-btn">+ New Goal</button>
+          </div>
+
+          <div class="goals-grid" id="goals-grid">
+            <!-- Goals will be dynamically added here -->
+          </div>
+        </div>
+
+        <!-- Quotes Section -->
+        <div id="quotes-section" class="content-section">
+          <div class="section-header">
+            <h2>Wisdom Library</h2>
+            <div class="quote-filters">
+              <button class="filter-btn active" data-category="all">All</button>
+              <button class="filter-btn" data-category="wisdom">Wisdom</button>
+              <button class="filter-btn" data-category="discipline">Discipline</button>
+              <button class="filter-btn" data-category="transformation">Transformation</button>
+            </div>
+          </div>
+
+          <div class="quotes-container" id="quotes-container">
+            <!-- Quotes will be dynamically added here -->
+          </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progress-section" class="content-section">
+          <div class="section-header">
+            <h2>Your Progress</h2>
+          </div>
+
+          <div class="progress-overview">
+            <div class="stat-card">
+              <h3>Active Goals</h3>
+              <span class="stat-number" id="active-goals-count">0</span>
+            </div>
+            <div class="stat-card">
+              <h3>Completed Today</h3>
+              <span class="stat-number" id="today-completed">0</span>
+            </div>
+            <div class="stat-card">
+              <h3>Current Streaks</h3>
+              <span class="stat-number" id="current-streaks">0</span>
+            </div>
+          </div>
+
+          <div class="progress-calendar" id="progress-calendar">
+            <!-- Calendar will be generated here -->
+          </div>
+        </div>
+
+        <!-- Accountability Section -->
+        <div id="accountability-section" class="content-section">
+          <div class="section-header">
+            <h2>Accountability Partner</h2>
+            <button class="primary-btn" id="connect-partner-btn">Connect Partner</button>
+          </div>
+
+          <div class="accountability-chat" id="accountability-chat">
+            <!-- Chat interface for accountability partner -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Goal Creation Modal -->
+    <div id="goal-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Create New Goal</h3>
+          <button class="close-btn" id="close-modal">&times;</button>
+        </div>
+        <form id="goal-form">
+          <div class="form-group">
+            <label for="goal-title">Goal Title</label>
+            <input type="text" id="goal-title" required placeholder="e.g., Exercise daily">
+          </div>
+
+          <div class="form-group">
+            <label for="goal-description">Description (Optional)</label>
+            <textarea id="goal-description" placeholder="Describe your goal in detail..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="goal-type">Goal Type</label>
+            <select id="goal-type" required>
+              <option value="habit">Daily Habit</option>
+              <option value="milestone">Milestone</option>
+              <option value="long_term">Long-term Goal</option>
+              <option value="streak">Streak Challenge</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="target-days">Duration (days)</label>
+            <select id="target-days">
+              <option value="5">5 days</option>
+              <option value="21">21 days</option>
+              <option value="30">30 days</option>
+              <option value="90">90 days</option>
+              <option value="">Ongoing</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="secondary-btn" id="cancel-goal">Cancel</button>
+            <button type="submit" class="primary-btn">Create Goal</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
+
   <script src="/socket.io/socket.io.js"></script>
-  <script src="js/chat.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

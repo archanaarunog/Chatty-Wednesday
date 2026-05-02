@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "theme": "the-matrix",
+  "theme_description": "Matrix movie characters for tech roles",
+  "generator": {
+    "random": true,
+    "seed": "chattywednesday-squad"
+  },
+  "naming_rules": {
+    "lead": "Neo",
+    "frontend": "Trinity",
+    "backend": "Cypher",
+    "tests": "Morpheus",
+    "maintenance": "Agent Smith",
+    "documentation": "Oracle",
+    "devops": "Tank",
+    "reviewer": "Apoc"
+  },
+  "active_agents": [
+    "neo",
+    "trinity", 
+    "cypher",
+    "morpheus",
+    "agent-smith",
+    "oracle",
+    "tank",
+    "apoc"
+  ],
+  "casting_strategy": "fixed",
+  "allow_custom_names": false,
+  "core_team": true,
+  "constraints": {
+    "min_agents": 8,
+    "max_agents": 8,
+    "no_duplicates": true
+  }
+}

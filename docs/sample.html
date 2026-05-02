@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accountability UI Samples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #060606;
+      color: white;
+      overflow-x: hidden;
+      background-image:
+      radial-gradient(circle at 20% 20%, rgba(255,215,140,0.08), transparent 20%),
+      radial-gradient(circle at 80% 30%, rgba(130,100,255,0.08), transparent 25%),
+      radial-gradient(circle at bottom, rgba(255,255,255,0.03), transparent 30%);
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+      linear-gradient(to bottom, rgba(255,255,255,0.02), transparent 20%),
+      radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 50%);
+      pointer-events: none;
+    }
+
+    .title {
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      opacity: 0.7;
+      margin-bottom: 40px;
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(24px);
+      border-radius: 28px;
+      box-shadow:
+      0 10px 40px rgba(0,0,0,0.45),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent 40%);
+      pointer-events: none;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      padding: 28px;
+    }
+
+    .small {
+      font-size: 13px;
+      opacity: 0.6;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .big-number {
+      font-size: 56px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      line-height: 1.3;
+      opacity: 0.9;
+    }
+
+    .calendar {
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:14px;
+      margin-top:24px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .streak-link {
+      width:26px;
+      height:6px;
+      border-radius:999px;
+      background:linear-gradient(to right, rgba(255,215,140,0.6), rgba(255,255,255,0.1));
+      margin-top:-4px;
+    }
+
+    .day {
+      width:100%;
+      height:74px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:600;
+      background:rgba(255,255,255,0.05);
+      position:relative;
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+    }
+
+    .day::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(255,255,255,0.08), transparent 55%);
+      border-radius:50%;
+    }
+
+    .done {
+      background: linear-gradient(135deg,#c7a86d,#f2deb3);
+      color: black;
+      text-decoration: line-through;
+      box-shadow: 0 0 25px rgba(255,215,140,0.5);
+    }
+
+    .missed {
+      border: 1px solid rgba(255,80,80,0.4);
+      color: rgba(255,100,100,0.8);
+    }
+
+    .ambient-text {
+      position: absolute;
+      font-size: 180px;
+      font-weight: 700;
+      opacity: 0.03;
+      letter-spacing: 12px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .sample1 {
+      background:
+      linear-gradient(to bottom, rgba(3,3,8,0.75), rgba(5,5,12,0.88)),
+      url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2000&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      position:relative;
+      isolation:isolate;
+    }
+
+    .sample1::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(255,215,140,0.14), transparent 25%),
+      radial-gradient(circle at bottom right, rgba(120,90,255,0.14), transparent 28%),
+      linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.75));
+      backdrop-filter:blur(1px);
+      animation: auroraMove 16s ease-in-out infinite alternate;
+      z-index:-1;
+    }
+
+    .sample1::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(255,255,255,0.02);
+      backdrop-filter:blur(2px);
+      z-index:-1;
+    }
+
+    .city-glow {
+      position:absolute;
+      inset:0;
+      background:
+      linear-gradient(to top, rgba(0,0,0,0.8), transparent 45%);
+      pointer-events:none;
+    }
+
+    .rain {
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+
+    .rain span {
+      position:absolute;
+      width:1px;
+      height:120px;
+      background:linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.14));
+      animation: rainFall linear infinite;
+      opacity:0.4;
+    }
+
+    .rain span:nth-child(1){left:10%;animation-duration:7s;animation-delay:-1s;}
+    .rain span:nth-child(2){left:22%;animation-duration:8s;animation-delay:-4s;}
+    .rain span:nth-child(3){left:35%;animation-duration:6s;animation-delay:-2s;}
+    .rain span:nth-child(4){left:48%;animation-duration:9s;animation-delay:-3s;}
+    .rain span:nth-child(5){left:62%;animation-duration:7s;animation-delay:-5s;}
+    .rain span:nth-child(6){left:74%;animation-duration:8s;animation-delay:-2s;}
+    .rain span:nth-child(7){left:88%;animation-duration:6s;animation-delay:-4s;}
+
+    @keyframes rainFall {
+      from {
+        transform:translateY(-140px);
+      }
+      to {
+        transform:translateY(110vh);
+      }
+    }
+
+    @keyframes auroraMove {
+      from {
+        transform:translateX(-20px) translateY(0px) scale(1);
+      }
+      to {
+        transform:translateX(20px) translateY(-30px) scale(1.08);
+      }
+    }
+
+    .floating-particle {
+      position:absolute;
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      filter:blur(1px);
+      animation: particleFloat linear infinite;
+    }
+
+    @keyframes particleFloat {
+      from {
+        transform: translateY(0px);
+        opacity:0;
+      }
+      20% {
+        opacity:1;
+      }
+      to {
+        transform: translateY(-120px);
+        opacity:0;
+      }
+    }
+      20% {
+        opacity:1;
+      }
+      to {
+        transform: translateY(-120px);
+        opacity:0;
+      }
+    }
+
+    @keyframes floatGlow {
+      from {
+        transform: translateY(0px) translateX(0px);
+      }
+      to {
+        transform: translateY(30px) translateX(-20px);
+      }
+    }
+
+    .sample1 .layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+    }
+
+    .gold {
+      color: #f1d39a;
+    }
+
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .progress span {
+      display: block;
+      width: 78%;
+      height: 100%;
+      background: linear-gradient(to right,#b58a42,#f4dcb1);
+    }
+
+    .sample2 {
+      background:
+      radial-gradient(circle at center, rgba(170,120,255,0.2), transparent 30%),
+      linear-gradient(to bottom,#080814,#0f1024);
+    }
+
+    .sample2 .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .orb {
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle,#9f73ff,#412e86,#0b0b18);
+      filter: blur(0px);
+      box-shadow: 0 0 100px rgba(159,115,255,0.4);
+    }
+
+    .rank {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: flex;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .node {
+      flex: 1;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      text-align: center;
+    }
+
+    .active {
+      background: linear-gradient(135deg,#a97fff,#6e52ff);
+    }
+
+    .sample3 {
+      background: #020202;
+      color: #f1f1f1;
+    }
+
+    .minimal {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .minimal .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+    }
+
+    .silver {
+      color: #d6d6d6;
+    }
+
+    .line {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 22px 0;
+    }
+
+    .operator-title {
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      font-size: 14px;
+      opacity: 0.6;
+      margin-bottom: 12px;
+    }
+
+    .focus {
+      font-size: 80px;
+      font-weight: 700;
+    }
+
+    @media(max-width: 900px){
+      .sample1 .layout,
+      .sample2 .hero,
+      .minimal {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .orb {
+        width: 100%;
+        height: 280px;
+      }
+
+      section {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SAMPLE 1 -->
+  <section class="sample1">
+    <div class="rain">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="city-glow"></div>
+    <div class="floating-particle" style="left:12%;bottom:12%;animation-duration:9s;"></div>
+    <div class="floating-particle" style="left:22%;bottom:8%;animation-duration:11s;width:5px;height:5px;"></div>
+    <div class="floating-particle" style="left:70%;bottom:18%;animation-duration:13s;width:6px;height:6px;"></div>
+    <div class="floating-particle" style="left:82%;bottom:10%;animation-duration:10s;"></div>
+    <div class="floating-particle" style="left:48%;bottom:6%;animation-duration:15s;width:4px;height:4px;"></div>
+    <div class="ambient-text" style="top:8%;left:-2%;">BECOMING</div>
+    <div class="ambient-text" style="bottom:10%;right:-5%;">NO PLAN B</div>
+    <div class="title">NO PLAN B</div>
+    <div class="subtitle">2:13 AM • rain outside • becoming someone your past self would admire</div>
+
+    <div style="max-width:760px;margin-bottom:40px;font-size:20px;line-height:1.9;color:rgba(255,255,255,0.78);">
+      Imagine opening this after a long exhausting day.
+      Rain outside. Ambient music playing softly. Your future self waiting on the other side of consistency.
+      This should feel less like software and more like entering the life you are trying to build.
+    </div>
+
+    <div class="layout">
+      <div class="grid">
+        <div class="glass card">
+          <div class="small gold">ALTER EGO</div>
+          <h2 style="font-size:42px;margin-top:12px;">Jessica Steel</h2>
+          <p style="opacity:0.7;margin-top:10px;max-width:600px;line-height:1.7;">
+            “Execution creates identity.”
+          </p>
+
+          <div class="progress">
+            <span></span>
+          </div>
+
+          <div style="display:flex;gap:40px;margin-top:30px;">
+            <div>
+              <div class="small">Execution Score</div>
+              <div class="big-number gold">78%</div>
+            </div>
+            <div>
+              <div class="small">Current Streak</div>
+              <div class="big-number gold">31</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass card">
+          <div class="small">MONTHLY CONSISTENCY JOURNEY</div>
+          <div class="calendar">
+            <div class="day done">1</div>
+            <div class="day done">2</div>
+            <div class="day done">3</div>
+            <div class="day done">4</div>
+            <div class="day done">5</div>
+            <div class="day done">6</div>
+            <div class="day done">7</div>
+            <div class="day done">8</div>
+            <div class="day done">9</div>
+            <div class="day done">10</div>
+            <div class="day done">11</div>
+            <div class="day done">12</div>
+            <div class="day missed">13</div>
+            <div class="day">14</div>
+            <div class="day">15</div>
+            <div class="day">16</div>
+            <div class="day">17</div>
+            <div class="day">18</div>
+            <div class="day">19</div>
+            <div class="day">20</div>
+            <div class="day">21</div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;">
+            <div style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.05);font-size:14px;">31 Day Chain</div>
+            <div style="padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.05);font-size:14px;">Future Self: 78%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="glass card">
+          <div class="small">CURRENT IDENTITY EVOLUTION</div>
+          <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+            <div class="rank">Initiate</div>
+            <div class="rank active">Operator</div>
+            <div class="rank">Architect</div>
+            <div class="rank">Ascendant</div>
+          </div>
+
+          <div class="line"></div>
+
+          <div class="small">TODAY'S MISSION</div>
+          <h3 style="font-size:32px;margin-top:12px;line-height:1.3;">
+            Complete 2 hours of API automation.
+          </h3>
+          <p style="margin-top:18px;opacity:0.7;line-height:1.7;">
+            Future you is watching.
+          </p>
+        </div>
+
+        <div class="glass card">
+          <div class="small">ACCOUNTABILITY CHAT</div>
+
+          <div style="margin-top:22px;display:flex;flex-direction:column;gap:14px;">
+            <div style="align-self:flex-start;max-width:75%;padding:14px 18px;border-radius:18px 18px 18px 4px;background:rgba(255,255,255,0.06);line-height:1.6;">
+              Valkyrie Prime: Finished deep work session #12. Don’t break the chain.
+            </div>
+
+            <div style="align-self:flex-end;max-width:75%;padding:14px 18px;border-radius:18px 18px 4px 18px;background:linear-gradient(135deg,#b58a42,#f4dcb1);color:black;line-height:1.6;">
+              Jessica Steel: Starting API automation now. No Plan B.
+            </div>
+          </div>
+
+          <div style="margin-top:22px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,0.04);opacity:0.65;">
+            Type accountability update...
+          </div>
+        </div>
+
+        <div class="glass card">
+          <div class="quote">
+            “Compare yourself to who you were yesterday, not to who someone else is today.”
+          </div>
+          <div style="margin-top:26px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,0.04);font-size:15px;line-height:1.8;opacity:0.75;">
+            5:42 AM • Rain outside • Deep work session #31 completed • You are closer than you think.
+          </div>
+          <div style="margin-top:20px;opacity:0.5;">— Jordan Peterson</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+</body>
+</html>

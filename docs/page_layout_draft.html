@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accountability Chat - Goal Tracker</title>
+    <style>
+        /* Aesthetic, motivating color scheme */
+        :root {
+            --primary: #6366f1; /* Indigo */
+            --secondary: #ec4899; /* Pink */
+            --accent: #f59e0b; /* Amber */
+            --success: #10b981; /* Emerald */
+            --background: #fef7ed; /* Warm cream */
+            --surface: rgba(255, 255, 255, 0.9);
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --quote-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fef7ed 0%, #fed7aa 50%, #fde68a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient quote overlays */
+        .ambient-quote {
+            position: fixed;
+            font-style: italic;
+            opacity: 0.1;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            z-index: 0;
+            pointer-events: none;
+            transform: rotate(-5deg);
+        }
+
+        .quote-1 { top: 10%; left: 5%; }
+        .quote-2 { top: 20%; right: 8%; transform: rotate(3deg); }
+        .quote-3 { bottom: 15%; left: 10%; transform: rotate(-2deg); }
+        .quote-4 { bottom: 25%; right: 5%; transform: rotate(4deg); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header - Motivational and clean */
+        .header {
+            text-align: center;
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            margin: 8px 0 0 0;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Main Goal Tracker Layout */
+        .goal-tracker {
+            background: var(--surface);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            min-height: 600px;
+        }
+
+        /* Goal Content Area */
+        .goal-content {
+            padding: 30px;
+            border-right: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .goal-header {
+            margin-bottom: 25px;
+        }
+
+        .goal-title-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .goal-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .goal-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .goal-description {
+            color: var(--text-secondary);
+            margin: 5px 0 0 0;
+            font-size: 1rem;
+        }
+
+        /* Countdown Widget */
+        .countdown-widget {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            margin-bottom: 25px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-on-track {
+            background: var(--success);
+            color: white;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            width: 75%;
+            transition: width 0.3s ease;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .action-btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Chat Sidebar */
+        .chat-sidebar {
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .chat-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .chat-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin: 4px 0 0 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.own {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.other {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-primary);
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            opacity: 0.8;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-input button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .goal-tracker {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 300px;
+            }
+
+            .goal-content {
+                border-right: none;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .goal-title {
+                font-size: 1.5rem;
+            }
+
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Motivational animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .countdown-widget:hover {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient background quotes -->
+    <div class="ambient-quote quote-1">"The journey of a thousand miles begins with a single step."</div>
+    <div class="ambient-quote quote-2">"Discipline is the bridge between goals and accomplishment."</div>
+    <div class="ambient-quote quote-3">"What you get by achieving your goals is not as important as what you become."</div>
+    <div class="ambient-quote quote-4">"Success is not final, failure is not fatal: It is the courage to continue that counts."</div>
+
+    <div class="container">
+        <!-- Motivational Header -->
+        <div class="header">
+            <h1>🚀 Accountability Tracker</h1>
+            <p>Grow together, achieve together, celebrate together</p>
+        </div>
+
+        <!-- Main Goal Tracker Interface -->
+        <div class="goal-tracker">
+            <!-- Goal Content Area -->
+            <div class="goal-content">
+                <div class="goal-header">
+                    <div class="goal-title-section">
+                        <div class="goal-icon">🎯</div>
+                        <div>
+                            <h2 class="goal-title">30-Day Meditation Mastery</h2>
+                            <p class="goal-description">Build a daily mindfulness practice together</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Countdown Widget -->
+                <div class="countdown-widget">
+                    <div class="countdown-number">23</div>
+                    <div class="countdown-label">Days to Victory</div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <h3 class="progress-title">Our Progress</h3>
+                        <span class="status-badge status-on-track">On Track</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p style="margin: 10px 0 0 0; font-size: 0.9rem; color: var(--text-secondary);">
+                        23 days completed • 7 days remaining • 77% success rate
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn btn-primary">✅ Mark Today Complete</button>
+                    <button class="action-btn btn-secondary">📝 Update Progress</button>
+                </div>
+
+                <!-- Recent Activity -->
+                <div style="margin-top: 25px;">
+                    <h3 style="margin: 0 0 15px 0; font-size: 1.1rem; color: var(--text-primary);">Recent Activity</h3>
+                    <div style="background: rgba(0, 0, 0, 0.02); padding: 15px; border-radius: 12px; border-left: 4px solid var(--primary);">
+                        <div style="font-weight: 600; margin-bottom: 5px; color: var(--text-primary);">Yesterday's Check-in</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">Both completed 20-minute sessions. Feeling more focused and calm.</div>
+                        <div style="margin-top: 8px; font-size: 0.8rem; color: var(--text-secondary);">2 hours ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Sidebar -->
+            <div class="chat-sidebar">
+                <div class="chat-header">
+                    <h3 class="chat-title">💬 Partner Chat</h3>
+                    <p class="chat-subtitle">Stay connected, stay motivated</p>
+                </div>
+
+                <div class="chat-messages">
+                    <div class="message other">
+                        <div class="message-sender">Alex</div>
+                        <div>Great session today! The breathing exercises really helped with my focus.</div>
+                        <div class="message-time">2:30 PM</div>
+                    </div>
+
+                    <div class="message own">
+                        <div class="message-sender">You</div>
+                        <div>Absolutely! I feel more present already. Ready for tomorrow?</div>
+                        <div class="message-time">2:32 PM</div>
+                    </div>
+
+                    <div class="message other">
+                        <div class="message-sender">Alex</div>
+                        <div>Definitely! Let's aim for 25 minutes. 💪</div>
+                        <div class="message-time">2:33 PM</div>
+                    </div>
+
+                    <div class="message own">
+                        <div class="message-sender">You</div>
+                        <div>Deal! See you on the other side of enlightenment. 🧘‍♀️</div>
+                        <div class="message-time">2:35 PM</div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-input">
+                        <input type="text" placeholder="Share your thoughts..." />
+                        <button>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

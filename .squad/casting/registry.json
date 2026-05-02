@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "project": "ChattyWednesday",
+  "created_at": "2026-05-02T00:00:00Z",
+  "agents": {
+    "neo": {
+      "character": "Neo / Thomas Anderson",
+      "role": "Lead / Project Manager",
+      "source": "The Matrix (1999)",
+      "description": "The One - orchestrator and decision maker",
+      "expertise": ["leadership", "architecture", "coordination"],
+      "first_assigned": "2026-05-02"
+    },
+    "trinity": {
+      "character": "Trinity",
+      "role": "Senior Frontend Developer",
+      "source": "The Matrix (1999)",
+      "description": "Expert hacker and ninja - UI/UX specialist",
+      "expertise": ["frontend", "ui", "ux", "javascript"],
+      "first_assigned": "2026-05-02"
+    },
+    "cypher": {
+      "character": "Cypher / Mr. Reagan",
+      "role": "Backend Developer",
+      "source": "The Matrix (1999)",
+      "description": "Technical specialist - API and database expert",
+      "expertise": ["backend", "nodejs", "databases", "api"],
+      "first_assigned": "2026-05-02"
+    },
+    "morpheus": {
+      "character": "Morpheus",
+      "role": "Test Analyst / QA Lead",
+      "source": "The Matrix (1999)",
+      "description": "The Mentor - quality and validation focus",
+      "expertise": ["testing", "qa", "validation", "strategy"],
+      "first_assigned": "2026-05-02"
+    },
+    "agent-smith": {
+      "character": "Agent Smith",
+      "role": "Bug Fixer / Maintenance Engineer",
+      "source": "The Matrix (1999)",
+      "description": "The Enforcer - bug elimination and system health",
+      "expertise": ["debugging", "maintenance", "bug-fixing", "analysis"],
+      "first_assigned": "2026-05-02"
+    },
+    "oracle": {
+      "character": "The Oracle",
+      "role": "Documentation Specialist",
+      "source": "The Matrix (1999)",
+      "description": "The Wise One - knowledge keeper and guide",
+      "expertise": ["documentation", "knowledge", "communication", "writing"],
+      "first_assigned": "2026-05-02"
+    },
+    "tank": {
+      "character": "Tank",
+      "role": "DevOps / Infrastructure Engineer",
+      "source": "The Matrix (1999)",
+      "description": "The Operator - infrastructure and deployment expert",
+      "expertise": ["devops", "docker", "deployment", "infrastructure"],
+      "first_assigned": "2026-05-02"
+    },
+    "apoc": {
+      "character": "Apoc",
+      "role": "Code Reviewer / Quality Gate",
+      "source": "The Matrix (1999)",
+      "description": "The Monitor - standards enforcement and quality control",
+      "expertise": ["code-review", "quality", "standards", "security"],
+      "first_assigned": "2026-05-02"
+    }
+  },
+  "universe": "matrix",
+  "theme_score": 10,
+  "team_coherence": "Maximum - All agents from same universe",
+  "notes": "Complete Matrix character team for ChattyWednesday rapid maturation sprint"
+}

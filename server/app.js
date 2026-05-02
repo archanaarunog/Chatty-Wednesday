@@ -100,6 +100,127 @@ app.post('/api/group', (req, res) => {
     }
 
 })
+// API endpoints for goals
+app.get('/api/goals/:userId', (req, res) => {
+    try {
+        const { userId } = req.params;
+        const goals = db.getUserGoals(userId);
+        res.json({ success: true, goals });
+    } catch (error) {
+        console.error('Error fetching goals:', error);
+        res.status(500).json({ success: false, error: 'Failed to fetch goals' });
+    }
+});
+
+app.post('/api/goals', (req, res) => {
+    try {
+        const { userId, title, description, goalType, targetDays, startDate, endDate } = req.body;
+
+        if (!userId || !title || !goalType) {
+            return res.status(400).json({ success: false, error: 'Missing required fields' });
+        }
+
+        const result = db.createGoal(userId, title, description, goalType, targetDays, startDate, endDate);
+        res.json({ success: true, goalId: result.lastInsertRowid });
+    } catch (error) {
+        console.error('Error creating goal:', error);
+        res.status(500).json({ success: false, error: 'Failed to create goal' });
+    }
+});
+
+app.put('/api/goals/:goalId', (req, res) => {
+    try {
+        const { goalId } = req.params;
+        const { userId, title, description } = req.body;
+
+        if (!userId || !title) {
+            return res.status(400).json({ success: false, error: 'Missing required fields' });
+        }
+
+        const result = db.updateGoal(goalId, userId, title, description);
+        if (result.changes > 0) {
+            res.json({ success: true });
+        } else {
+            res.status(404).json({ success: false, error: 'Goal not found or unauthorized' });
+        }
+    } catch (error) {
+        console.error('Error updating goal:', error);
+        res.status(500).json({ success: false, error: 'Failed to update goal' });
+    }
+});
+
+app.delete('/api/goals/:goalId', (req, res) => {
+    try {
+        const { goalId } = req.params;
+        const { userId } = req.body;
+
+        if (!userId) {
+            return res.status(400).json({ success: false, error: 'Missing userId' });
+        }
+
+        const result = db.deleteGoal(goalId, userId);
+        if (result.changes > 0) {
+            res.json({ success: true });
+        } else {
+            res.status(404).json({ success: false, error: 'Goal not found or unauthorized' });
+        }
+    } catch (error) {
+        console.error('Error deleting goal:', error);
+        res.status(500).json({ success: false, error: 'Failed to delete goal' });
+    }
+});
+
+// Goal progress endpoints
+app.post('/api/goals/:goalId/progress', (req, res) => {
+    try {
+        const { goalId } = req.params;
+        const { dateRecorded, isCompleted, notes } = req.body;
+
+        const result = db.addGoalProgress(goalId, dateRecorded, isCompleted, notes);
+        res.json({ success: true, progressId: result.lastInsertRowid });
+    } catch (error) {
+        console.error('Error adding progress:', error);
+        res.status(500).json({ success: false, error: 'Failed to add progress' });
+    }
+});
+
+app.get('/api/goals/:goalId/progress', (req, res) => {
+    try {
+        const { goalId } = req.params;
+        const progress = db.getGoalProgress(goalId);
+        res.json({ success: true, progress });
+    } catch (error) {
+        console.error('Error fetching progress:', error);
+        res.status(500).json({ success: false, error: 'Failed to fetch progress' });
+    }
+});
+
+// Quotes endpoints
+app.get('/api/quotes/random', (req, res) => {
+    try {
+        const quote = db.getRandomQuote();
+        if (quote) {
+            res.json({ success: true, quote });
+        } else {
+            res.status(404).json({ success: false, error: 'No quotes available' });
+        }
+    } catch (error) {
+        console.error('Error fetching random quote:', error);
+        res.status(500).json({ success: false, error: 'Failed to fetch quote' });
+    }
+});
+
+app.get('/api/quotes/category/:category', (req, res) => {
+    try {
+        const { category } = req.params;
+        const quotes = db.getQuotesByCategory(category);
+        res.json({ success: true, quotes });
+    } catch (error) {
+        console.error('Error fetching quotes by category:', error);
+        res.status(500).json({ success: false, error: 'Failed to fetch quotes' });
+    }
+});
+
 // Use non-privileged default port for local runs; production will use process.env.PORT
 const PORT = process.env.PORT || 6810;
 server.listen(PORT, '0.0.0.0', () => {
